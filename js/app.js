@@ -248,4 +248,21 @@ function repR(){
   ge("rls").innerHTML=(out||"<div class='emp'>Nenhuma visita registrada neste mês.</div>")+(sem?"<div class='rw'>⚠ "+sem+(sem>1?" leads marcados":" lead marcado")+" como “Veio na loja” sem o dia — defina o dia na tabela para entrar no relatório.</div>":"")}
 ge("rpv").addEventListener("click",function(){RP.m--;if(RP.m<0){RP.m=11;RP.y--}repR()});
 ge("rnx").addEventListener("click",function(){RP.m++;if(RP.m>11){RP.m=0;RP.y++}repR()});
+/* ===== Escolher mês do relatório ===== */
+var mpk=ge("mpk"),MP={y:0};
+function mpR(){var n=new Date(),ny=n.getFullYear(),nm=n.getMonth(),h="",i;
+  for(i=0;i<12;i++){var p=MP.y+"-"+pad(i+1)+"-",q=leads.filter(function(l){return l.vd&&l.vd.indexOf(p)==0}).length,fut=MP.y*12+i>ny*12+nm;
+    h+="<button type='button' data-m='"+i+"' class='"+(MP.y==ny&&i==nm?"td ":"")+(MP.y==RP.y&&i==RP.m?"on":"")+"'"+(fut?" disabled":"")+">"+MS[i].slice(0,3)+"<small>"+(q?q+(q>1?" visitas":" visita"):"")+"</small></button>"}
+  ge("mpg").innerHTML=h;ge("mpy").textContent=MP.y;ge("mpn").disabled=MP.y>=ny}
+function mpOpen(){MP.y=RP.y;mpk.hidden=false;document.body.classList.add("lk");mpR()}
+function mpClose(){mpk.hidden=true;document.body.classList.remove("lk")}
+function mpGo(y,m){RP.y=y;RP.m=m;mpClose();repR()}
+ge("rmo").addEventListener("click",mpOpen);
+ge("mpp").addEventListener("click",function(){MP.y--;mpR()});
+ge("mpn").addEventListener("click",function(){MP.y++;mpR()});
+ge("mpg").addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled||b.dataset.m==null)return;mpGo(MP.y,+b.dataset.m)});
+ge("mpx").addEventListener("click",mpClose);
+ge("mph").addEventListener("click",function(){var n=new Date();mpGo(n.getFullYear(),n.getMonth())});
+mpk.addEventListener("click",function(e){if(e.target==mpk)mpClose()});
+document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!mpk.hidden){mpClose();e.stopImmediatePropagation()}},true);
 render();
