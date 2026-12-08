@@ -99,29 +99,16 @@ function ra(force){
   box.innerHTML=A.map(function(a){
     var l=find(a.l),x=txt(l,a.s),T=apptDate(l),u=a.s=="at"||a.s=="m30"||a.s=="post",w=waUrl(l,x.m),p=phone(l);
     return"<div class='nt"+(u?" u":"")+"' data-l='"+a.l+"' data-s='"+a.s+"' role='alert'>"+
-      "<div class='nh'><b>"+esc(x.t)+"</b><button type='button' class='nx' data-a='ok' aria-label='Dispensar'>✕</button></div>"+
-      "<div class='nb'>"+esc(x.b)+(T?" · <span data-cdn='"+a.l+"'></span>":"")+"</div>"+
-      "<div class='na'>"+(w?"<a class='btn' data-a='ct' target='_blank' rel='noopener' href='"+w+"'>💬 WhatsApp</a>":"")+
-      (p?"<a class='btn g' data-a='ct' href='tel:+"+p+"'>📞 Ligar</a>":"")+
-      "<button type='button' class='btn g' data-a='sz'>Adiar "+CFG.adiarMin+" min</button>"+
-      "<button type='button' class='btn g' data-a='ok'>Ok</button></div></div>"
+      "<img class='ni' src='assets/icon-192.png' alt=''>"+
+      "<div class='nc'><div class='nh'><span>LEADS</span><span>agora</span></div>"+
+      "<b class='nt1'>"+esc(x.t)+"</b>"+
+      "<div class='nb'>"+esc(x.b)+"</div>"+
+      "<div class='na'>"+(w?"<a data-a='ct' target='_blank' rel='noopener' href='"+w+"'>💬 WhatsApp</a>":"")+
+      (p?"<a data-a='ct' href='tel:+"+p+"'>📞 Ligar</a>":"")+
+      "<button type='button' data-a='sz'>Adiar "+CFG.adiarMin+" min</button>"+
+      "<button type='button' data-a='ok'>Ok</button></div></div></div>"
   }).join("");
   var q=A.length;document.title=(q?"🔔 ("+q+") ":"")+"Dashboard de Leads";
-  upd();
-}
-/* contagem regressiva nos cartões e na tabela (sem refazer a tela) */
-function chips(){
-  var tb=ge("tb");if(!tb)return;
-  tb.querySelectorAll("button[data-sched]").forEach(function(b){
-    var l=find(b.dataset.sched),T=apptDate(l),sp=b.nextElementSibling;
-    if(!T)return;
-    if(!sp||!sp.classList.contains("cd")){sp=document.createElement("span");sp.className="cd";b.parentNode.insertBefore(sp,b.nextSibling)}
-    var c=cd(T);sp.textContent="⏱ "+c.t;sp.className="cd"+(c.c?" "+c.c:"")
-  })
-}
-function upd(){
-  document.querySelectorAll("[data-cdn]").forEach(function(s){var T=apptDate(find(s.dataset.cdn));if(T)s.textContent=cd(T).t});
-  chips()
 }
 
 function add(l,s){
@@ -159,7 +146,7 @@ function tick(){
   });
   if(L.length)Object.keys(R).forEach(function(id){if(!ids[id]){delete R[id];ch=true}});
   if(ch)sv();
-  ra();upd()
+  ra()
 }
 
 /* ---- cliques nos cartões ---- */
@@ -191,10 +178,6 @@ bellUi();
 
 /* ---- service worker (necessário para notificação no celular) ---- */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){});
-
-/* ---- tabela: mantém o contador após cada render ---- */
-var _render=window.render;
-window.render=function(){_render.apply(this,arguments);try{chips()}catch(e){}};
 
 document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()});
 window.addEventListener("focus",tick);
