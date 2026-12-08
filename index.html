@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <div class='tabs'><button class='tb on'>Dashboard</button><button class='tb'>Follow-Up</button><button class='tb'>Relatório</button></div>
@@ -22,7 +22,7 @@
 <div class="w">
 <header>
 <div><h1>Dashboard de Leads</h1><div class="sub">Fenômenos Car · follow-up e agendamentos</div></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" id="syn" hidden title="Sincronizar agora">☁ Sincronizando…</button><button class="btn g" id="out" hidden>Sair</button><button class="btn g" id="inst" hidden>⤓ Instalar app</button><button class="btn" id="go">+ Adicionar lead</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" id="bell" hidden>🔔 Ativar lembretes</button><button class="btn g" id="syn" hidden title="Sincronizar agora">☁ Sincronizando…</button><button class="btn g" id="out" hidden>Sair</button><button class="btn g" id="inst" hidden>⤓ Instalar app</button><button class="btn" id="go">+ Adicionar lead</button></div>
 </header>
 
 <div class="stats">
@@ -105,6 +105,7 @@ Se precisar de qualquer coisa, salve meu contato! Estou aqui à disposição par
 </div>
 <div class='md' id='md' hidden><div class='mc'><h2>Editar lead</h2><div id='efw'></div></div></div>
 <div id='sm' hidden></div>
+<div id='ntf' aria-live='polite'></div>
 <div id='vis' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Dia da visita'><h3>Dia da visita</h3><div class='ss' id='vn'></div><div class='cm'><button type='button' id='vp'>‹</button><b id='vt'></b><button type='button' id='vnx'>›</button></div><div class='cg' id='vg'></div><div class='ac2'><button type='button' class='btn g' id='vx'>Cancelar</button><button type='button' class='btn' id='vo'></button></div></div></div>
 <div id='cons' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Escolher consultor'><h3>Com qual consultor?</h3><div class='ss' id='cn'></div><div class='cl' id='cl'></div><div class='ac2'><button type='button' class='btn g' id='co1'>Cancelar</button><button type='button' class='btn' id='co2'></button></div></div></div>
 <div id='res' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Resultado do lead'><h3>Resultado</h3><div class='ss' id='rn'></div><div class='cl' id='rl2'><button type='button' data-r='vendido'>✓ Vendido</button><button type='button' data-r='perdido'>Perdido</button></div><div id='rv' hidden><div class='ss'>Vendido por qual vendedor?</div><div class='cl' id='rvl'></div></div><div class='ac2'><button type='button' class='btn g' id='re1'>Cancelar</button><button type='button' class='btn' id='re2'></button></div><button type='button' class='agt' id='re3' hidden>Remover resultado</button></div></div>
@@ -115,5 +116,6 @@ Se precisar de qualquer coisa, salve meu contato! Estou aqui à disposição par
 <script src="js/app.js?v=3"></script>
 <script src="js/supabase.js?v=3"></script>
 <script src="js/sync.js?v=3"></script>
+<script src="js/lembretes.js?v=4"></script>
 </body>
 </html>

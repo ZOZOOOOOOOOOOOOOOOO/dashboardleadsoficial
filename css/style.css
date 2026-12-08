@@ -211,3 +211,20 @@ body.lk{overflow:hidden}
 .lgc .btn:disabled{opacity:.6}
 .lgm{min-height:18px;color:var(--ac);font-size:13px}
 #syn.err{color:var(--ac);border-color:var(--ac)}
+
+/* ===== Lembretes de visita ===== */
+#ntf{position:fixed;z-index:55;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;right:8px;margin:0 auto;max-width:440px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#ntf:empty{display:none}
+.nt{pointer-events:auto;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-left:5px solid var(--ag);border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.3);animation:ntin .25s ease-out}
+.nt.u{border-left-color:var(--ac)}
+.nh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.nh b{font-size:15px;line-height:1.3}
+.nx{background:none;border:0;color:var(--mu);cursor:pointer;font-size:16px;padding:0 2px}
+.nb{color:var(--mu);font-size:13px;margin-top:4px}
+.na{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.na .btn{flex:0 0 auto;padding:8px 12px;font-size:13px;text-decoration:none;display:inline-block}
+.cd{display:block;margin-top:2px;font-size:11px;color:var(--mu);white-space:nowrap}
+.cd.s{color:var(--ag);font-weight:600}
+.cd.l{color:var(--ac);font-weight:600}
+@keyframes ntin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.nt{animation:none}}
