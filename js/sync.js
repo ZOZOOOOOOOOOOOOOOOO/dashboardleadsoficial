@@ -6,7 +6,7 @@ if(!window.supabase)return;
 var SB=window.supabase.createClient(URL_,KEY_,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
 var synced={},on=false,busy=false,again=false,tm=null,pt=null,rtc=null;
 try{synced=JSON.parse(localStorage.getItem(SK)||"{}")}catch(e){synced={}}
-["lge","lgp"].forEach(function(i){$(i).setAttribute("autocomplete",i=="lge"?"username":"current-password")});
+$("lge").setAttribute("autocomplete","username");
 
 function cmp(l){var c={};for(var k in l)if(k!="ua")c[k]=l[k];return JSON.stringify(c)}
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(leads));localStorage.setItem(SK,JSON.stringify(synced))}catch(e){}}
@@ -47,12 +47,61 @@ function stopRt(){if(rtc){SB.removeChannel(rtc);rtc=null}}
 function showLogin(){on=false;stopRt();$("syn").hidden=true;$("out").hidden=true;$("lg").hidden=false;document.body.classList.add("lk")}
 function start(){$("lg").hidden=true;document.body.classList.remove("lk");$("syn").hidden=false;$("out").hidden=false;on=true;rt();sync()}
 
+/* ----- Login / Cadastro ----- */
+var modo="in";
+function modoLg(m){
+  modo=m;var up=m=="up";
+  $("lgt-in").classList.toggle("on",!up);$("lgt-up").classList.toggle("on",up);
+  $("lgt-in").setAttribute("aria-selected",!up);$("lgt-up").setAttribute("aria-selected",up);
+  document.querySelector(".lgtabs").classList.toggle("up",up);
+  document.querySelector(".lgn").hidden=!up;$("lgst").hidden=!up;
+  $("lgh").textContent=up?"Crie sua conta":"Bem-vindo de volta";
+  $("lgs").textContent=up?"Leva menos de um minuto. Seus leads ficam salvos na nuvem.":"Entre para sincronizar seus leads no PC e no celular.";
+  $("lgb").textContent=up?"Criar conta":"Entrar";
+  $("lgsw").innerHTML=up?"Já tem conta? <button type='button' id='lgto'>Entrar</button>":"Ainda não tem conta? <button type='button' id='lgto'>Criar conta</button>";
+  $("lgp").placeholder=up?"Mínimo de 6 caracteres":"Sua senha";
+  $("lgp").setAttribute("autocomplete",up?"new-password":"current-password");
+  $("lgm").textContent="";$("lgm").className="lgm";
+  document.querySelectorAll(".lgi input").forEach(function(i){i.classList.remove("bad")});
+  forca()}
+function forca(){
+  var v=$("lgp").value,n=0;
+  if(v.length>=6)n++;if(v.length>=8&&/[a-z]/i.test(v)&&/\d/.test(v))n++;if(v.length>=10&&/[A-Z]/.test(v)&&/[a-z]/.test(v))n++;if(/[^A-Za-z0-9]/.test(v)&&v.length>=8)n++;
+  if(!v)n=0;var st=$("lgst");st.dataset.l=n;$("lgsl").textContent=["","Fraca","Média","Boa","Forte"][n]}
+function lgErr(msg,campo){var m=$("lgm");m.className="lgm";m.textContent=msg;if(campo){campo.classList.add("bad");campo.focus()}}
+function msgErro(e){var t=(e&&e.message)||"";
+  if(/invalid login|invalid credentials/i.test(t))return"E-mail ou senha incorretos.";
+  if(/already|registered/i.test(t))return"Este e-mail já tem cadastro. Toque em “Entrar”.";
+  if(/at least|weak|short/i.test(t))return"Senha muito curta ou fraca. Use pelo menos 6 caracteres.";
+  if(/rate|too many|seconds/i.test(t))return"Muitas tentativas. Aguarde um instante e tente de novo.";
+  if(/not confirmed/i.test(t))return"Confirme seu e-mail antes de entrar (veja sua caixa de entrada).";
+  if(/fetch|network|conex/i.test(t))return"Sem conexão. Verifique a internet e tente de novo.";
+  return"Não consegui concluir: "+t}
+$("lgt-in").addEventListener("click",function(){modoLg("in")});
+$("lgt-up").addEventListener("click",function(){modoLg("up")});
+$("lgsw").addEventListener("click",function(e){if(e.target.id=="lgto")modoLg(modo=="in"?"up":"in")});
+$("lgp").addEventListener("input",forca);
+document.querySelectorAll(".lgi input").forEach(function(i){i.addEventListener("input",function(){i.classList.remove("bad")})});
+$("lgv").addEventListener("click",function(){var p=$("lgp"),s=p.type=="password";p.type=s?"text":"password";this.classList.toggle("on",s);this.setAttribute("aria-label",s?"Ocultar senha":"Mostrar senha")});
 $("lgf").addEventListener("submit",async function(e){
-  e.preventDefault();var b=$("lgb"),m=$("lgm");m.textContent="";b.disabled=true;b.textContent="Entrando…";
-  var r;try{r=await SB.auth.signInWithPassword({email:$("lge").value.trim(),password:$("lgp").value})}catch(x){r={error:{message:"sem conexão"}}}
-  b.disabled=false;b.textContent="Entrar";
-  if(r.error){m.textContent=/invalid/i.test(r.error.message)?"E-mail ou senha incorretos.":"Não consegui entrar: "+r.error.message;return}
-  $("lgp").value="";start();
+  e.preventDefault();var b=$("lgb"),m=$("lgm"),up=modo=="up";
+  var nome=$("lgn").value.trim(),email=$("lge").value.trim(),senha=$("lgp").value;
+  m.textContent="";m.className="lgm";
+  if(up&&nome.length<2)return lgErr("Digite seu nome.",$("lgn"));
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return lgErr("Digite um e-mail válido.",$("lge"));
+  if(!senha)return lgErr("Digite sua senha.",$("lgp"));
+  if(up&&senha.length<6)return lgErr("A senha precisa ter pelo menos 6 caracteres.",$("lgp"));
+  b.disabled=true;b.textContent=up?"Criando conta…":"Entrando…";
+  var r;
+  try{r=up?await SB.auth.signUp({email:email,password:senha,options:{data:{nome:nome,name:nome}}}):await SB.auth.signInWithPassword({email:email,password:senha})}catch(x){r={error:{message:"network"}}}
+  b.disabled=false;b.textContent=up?"Criar conta":"Entrar";
+  if(r.error)return lgErr(msgErro(r.error));
+  if(up){
+    var u=r.data&&r.data.user;
+    if(u&&u.identities&&!u.identities.length)return lgErr("Este e-mail já tem cadastro. Toque em “Entrar”.");
+    if(!(r.data&&r.data.session)){modoLg("in");$("lge").value=email;m.className="lgm ok";m.textContent="Conta criada! Enviamos um link de confirmação para "+email+". Confirme e depois entre.";return}
+  }
+  $("lgp").value="";$("lgn").value="";start();
 });
 $("syn").addEventListener("click",function(){sync()});
 $("out").addEventListener("click",async function(){

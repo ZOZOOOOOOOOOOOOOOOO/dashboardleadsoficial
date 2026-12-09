@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=7">
 </head>
 <body>
 <div class='tabs'><button class='tb on'>Dashboard</button><button class='tb'>Follow-Up</button><button class='tb'>Relatório</button><button class='tb'>Resumo</button></div>
@@ -116,14 +116,33 @@ Se precisar de qualquer coisa, salve meu contato! Estou aqui à disposição par
 <div id='vis' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Dia da visita'><h3>Dia da visita</h3><div class='ss' id='vn'></div><div class='cm'><button type='button' id='vp'>‹</button><b id='vt'></b><button type='button' id='vnx'>›</button></div><div class='cg' id='vg'></div><div class='ac2'><button type='button' class='btn g' id='vx'>Cancelar</button><button type='button' class='btn' id='vo'></button></div></div></div>
 <div id='cons' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Escolher consultor'><h3>Com qual consultor?</h3><div class='ss' id='cn'></div><div class='cl' id='cl'></div><div class='ac2'><button type='button' class='btn g' id='co1'>Cancelar</button><button type='button' class='btn' id='co2'></button></div></div></div>
 <div id='res' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Resultado do lead'><h3>Resultado</h3><div class='ss' id='rn'></div><div class='cl' id='rl2'><button type='button' data-r='vendido'>✓ Vendido</button><button type='button' data-r='perdido'>Perdido</button></div><div id='rv' hidden><div class='ss'>Vendido por qual vendedor?</div><div class='cl' id='rvl'></div></div><div class='ac2'><button type='button' class='btn g' id='re1'>Cancelar</button><button type='button' class='btn' id='re2'></button></div><button type='button' class='agt' id='re3' hidden>Remover resultado</button></div></div>
-<div id='lg' hidden><form id='lgf' class='lgc'><h2>Dashboard de Leads</h2><div class='sub'>Entre para sincronizar seus leads no PC e no celular</div><label>E-mail<input id='lge' type='email' required inputmode='email' placeholder='seu@email.com'></label><label>Senha<input id='lgp' type='password' required placeholder='Sua senha'></label><div id='lgm' class='lgm' role='alert'></div><button class='btn' id='lgb'>Entrar</button></form></div>
+<div id='lg' hidden>
+<div class='lgw'>
+<div class='lgbrand'><img src='assets/icon-192.png' alt='' width='64' height='64'><h1>Dashboard de Leads</h1><p>Fenômenos Car · follow-up e agendamentos</p></div>
+<div class='lgc'>
+<div class='lgtabs' role='tablist'><button type='button' role='tab' id='lgt-in' class='on' aria-selected='true'>Entrar</button><button type='button' role='tab' id='lgt-up' aria-selected='false'>Criar conta</button><i class='lgind'></i></div>
+<form id='lgf' novalidate>
+<h2 id='lgh'>Bem-vindo de volta</h2>
+<div class='lgs' id='lgs'>Entre para sincronizar seus leads no PC e no celular.</div>
+<label class='lgfl lgn' hidden><span>Nome</span><div class='lgi'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg><input id='lgn' type='text' autocomplete='name' placeholder='Seu nome completo'></div></label>
+<label class='lgfl'><span>E-mail</span><div class='lgi'><svg viewBox='0 0 24 24' aria-hidden='true'><rect x='3' y='5' width='18' height='14' rx='3'/><path d='m4 7 8 6 8-6'/></svg><input id='lge' type='email' inputmode='email' placeholder='seu@email.com'></div></label>
+<label class='lgfl'><span>Senha</span><div class='lgi'><svg viewBox='0 0 24 24' aria-hidden='true'><rect x='4' y='10' width='16' height='11' rx='3'/><path d='M8 10V7a4 4 0 0 1 8 0v3'/></svg><input id='lgp' type='password' placeholder='Sua senha'><button type='button' id='lgv' class='lgv' aria-label='Mostrar senha'><svg viewBox='0 0 24 24' aria-hidden='true'><path d='M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z'/><circle cx='12' cy='12' r='3'/></svg></button></div></label>
+<div class='lgst' id='lgst' hidden><i></i><i></i><i></i><i></i><span id='lgsl'></span></div>
+<div id='lgm' class='lgm' role='alert' aria-live='polite'></div>
+<button class='btn lgb' id='lgb'>Entrar</button>
+<div class='lgsw' id='lgsw'>Ainda não tem conta? <button type='button' id='lgto'>Criar conta</button></div>
+</form>
+</div>
+<div class='lgft'>🔒 Seus dados ficam protegidos na nuvem</div>
+</div>
+</div>
 <div id='mpk' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Escolher mês'><h3>Escolher mês</h3><div class='ss'>Toque no mês que quer ver no relatório</div><div class='cm'><button type='button' id='mpp' aria-label='Ano anterior'>‹</button><b id='mpy'></b><button type='button' id='mpn' aria-label='Próximo ano'>›</button></div><div class='mg' id='mpg'></div><div class='ac2'><button type='button' class='btn g' id='mpx'>Cancelar</button><button type='button' class='btn' id='mph'>Mês atual</button></div></div></div>
 <div id='sch' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Agendar visita'><h3>Agendar visita</h3><div class='ss' id='sn'></div><div class='cm'><button type='button' id='cp1' aria-label='Mês anterior'>‹</button><b id='mt'></b><button type='button' id='cn1' aria-label='Próximo mês'>›</button></div><div class='cg' id='cg'></div><div class='tw2'><div class='wh' id='wh1' tabindex='0' role='listbox' aria-label='Hora'></div><div class='col'>:</div><div class='wh' id='wh2' tabindex='0' role='listbox' aria-label='Minutos'></div></div><div class='ac2'><button type='button' class='btn g' id='sx'>Cancelar</button><button type='button' class='btn' id='so'></button></div></div></div>
 
 <div id='sty' hidden role='dialog' aria-modal='true' aria-label='Resumo do mês'><div class='sy-bl b1'></div><div class='sy-bl b2'></div><div class='sy-pb' id='sty-pb'></div><button type='button' class='sy-x' id='sty-x' aria-label='Fechar resumo'>✕</button><div class='sy-sl' id='sty-sl' aria-live='polite'></div></div>
 <script src="js/app.js?v=5"></script>
 <script src="js/supabase.js?v=3"></script>
-<script src="js/sync.js?v=3"></script>
+<script src="js/sync.js?v=4"></script>
 <script src="js/lembretes.js?v=4"></script>
 <script src="js/resumo.js?v=1"></script>
 </body>
