@@ -28,9 +28,9 @@ function render(){
     return "<tr><td><b>"+esc(l.nome)+"</b></td>"+
     "<td><a class='wa' target='_blank' rel='noopener' href='https://wa.me/"+d+"'>"+esc(l.num)+"</a></td>"+
     "<td>"+esc(l.cid)+"</td><td>"+esc(l.plat||"—")+"</td><td>"+esc(l.int)+"</td><td>"+(esc(l.troca)||"—")+"</td><td>"+(l.inv?"R$ "+esc(l.inv):"—")+"</td><td>"+pagTxt(l)+"</td>"+
-    "<td><button class='pill' data-stid='"+l.id+"' style='background:"+cols[l.st]+"'>"+lbl[l.st]+" ▾</button>"+(l.st=="agendado"?"<button class='agt' data-sched='"+l.id+"'>📅 "+(l.ag?fmtAg(l.ag,l.hr):"Definir horário")+"</button>":"")+(l.st=="veio"?"<button class='agt' data-vis='"+l.id+"'>🏬 "+(l.vd?fmtAg(l.vd):"Definir dia")+"</button><button class='agt' data-vend='"+l.id+"'>🧑‍💼 "+(l.vv?esc(l.vv):"Escolher vendedor")+"</button>":"")+(l.st=="consultor"?"<button class='agt' data-cons='"+l.id+"'>👤 "+(l.co?esc(l.co):"Escolher consultor")+"</button>":"")+"</td><td>"+resBtn(l)+"</td><td style='white-space:nowrap'><button class='x' data-edit='"+l.id+"' title='Editar'>✎</button><button class='x' data-del='"+l.id+"' title='Excluir'>✕</button></td></tr>";
+    "<td><button class='pill' data-stid='"+l.id+"' style='background:"+cols[l.st]+"'>"+lbl[l.st]+" ▾</button>"+(l.st=="agendado"?"<button class='agt' data-sched='"+l.id+"'>📅 "+(l.ag?fmtAg(l.ag,l.hr):"Definir horário")+"</button>"+(window.aqBtn?window.aqBtn(l):""):"")+(l.st=="veio"?"<button class='agt' data-vis='"+l.id+"'>🏬 "+(l.vd?fmtAg(l.vd):"Definir dia")+"</button><button class='agt' data-vend='"+l.id+"'>🧑‍💼 "+(l.vv?esc(l.vv):"Escolher vendedor")+"</button>":"")+(l.st=="consultor"?"<button class='agt' data-cons='"+l.id+"'>👤 "+(l.co?esc(l.co):"Escolher consultor")+"</button>":"")+"</td><td>"+resBtn(l)+"</td><td style='white-space:nowrap'><button class='x' data-edit='"+l.id+"' title='Editar'>✎</button><button class='x' data-del='"+l.id+"' title='Excluir'>✕</button></td></tr>";
   }).join("");
-  document.getElementById("tb").innerHTML=h||"<tr><td colspan='11' class='emp'>Nenhum lead por aqui ainda.</td></tr>";repR();
+  document.getElementById("tb").innerHTML=h||"<tr><td colspan='11' class='emp'>Nenhum lead por aqui ainda.</td></tr>";repR();if(window.aqRender)aqRender();
 }
 document.getElementById("f").addEventListener("submit",function(e){
   e.preventDefault();
@@ -43,7 +43,8 @@ document.getElementById("tb").addEventListener("change",function(e){
   leads.forEach(function(l){if(l.id==id)l.st=e.target.value});save();render();
 });
 document.getElementById("tb").addEventListener("click",function(e){
-  var t=e.target;if(t.dataset.edit){openEdit(t.dataset.edit);return}
+  var t=e.target;if(t.dataset.aq){window.aqOpen(t.dataset.aq);return}
+  if(t.dataset.edit){openEdit(t.dataset.edit);return}
   if(t.dataset.res){var lr=leads.filter(function(l){return l.id==t.dataset.res})[0];if(!lr)return;openRes(lr.nome,lr.res,lr.vend,function(r,v){leads.forEach(function(l){if(l.id==lr.id){l.res=r;l.vend=v;l.dv=r=="vendido"?(l.dv||iso(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())):""}});save();render()});return}
   if(t.dataset.vis){var lv=leads.filter(function(l){return l.id==t.dataset.vis})[0];if(!lv)return;visVend(lv.nome,lv.vd,lv.vv,function(d,w){leads.forEach(function(l){if(l.id==lv.id){l.vd=d;l.vv=w}});save();render()});return}
   if(t.dataset.vend){var lw=leads.filter(function(l){return l.id==t.dataset.vend})[0];if(!lw)return;openCons(lw.nome,lw.vv,function(w){leads.forEach(function(l){if(l.id==lw.id)l.vv=w});save();render()},true);return}
