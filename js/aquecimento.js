@@ -36,41 +36,36 @@ function qd(V,ref){
    c.h = " às 10h" · c.carP = " (Onix 2022)" · c.trocaP = " (Gol 2015)" · c.fin = financia?  */
 var MSG={
 c:[
- function(c){return c.s+", "+c.n+"! Tudo bem? Fiquei feliz com a nossa conversa. Deixei a sua visita marcada para "+c.q+c.h+" aqui na Fenômenos Car. Se surgir qualquer imprevisto, é só me avisar que a gente acerta o melhor horário pra você, combinado?"},
- function(c){return c.s+", "+c.n+"! Só passando pra confirmar que anotei a sua visita para "+c.q+c.h+". Vai ser um prazer te receber por aqui! Qualquer dúvida até lá, pode me chamar."},
- function(c){return"Combinado então, "+c.n+"! Sua visita ficou marcada para "+c.q+c.h+" na Fenômenos Car. Vou deixar o carro que você curtiu"+c.carP+" no ponto pra você ver de perto. Qualquer coisa me avisa por aqui 😊"}
+ function(c){return c.s+", "+c.n+"! Sua visita ficou marcada para "+c.q+c.h+" aqui na Fenômenos Car. Qualquer imprevisto, me avisa 😊"},
+ function(c){return"Combinado, "+c.n+"! Te espero "+c.q+c.h+" na Fenômenos Car. Vou deixar tudo separado pra você."}
 ],
 d10:[
- function(c){return"Oi, "+c.n+", tudo bem? Passando só pra dizer que a sua visita está marcada para "+c.q+c.h+". Se até lá você quiser tirar alguma dúvida sobre o carro que você curtiu"+c.carP+", pode me chamar por aqui que eu já vou adiantando."},
- function(c){return c.s+", "+c.n+"! Tudo certo por aí? Estou olhando as novidades do estoque pra quando você vier, "+c.q+". Se tiver algum outro modelo em mente que queira que eu confira antes, é só me falar."}
+ function(c){return"Oi, "+c.n+"! Tudo bem? Passando pra dizer que já anotei sua visita, "+c.q+c.h+". Qualquer dúvida até lá, me chama!"},
+ function(c){return c.s+", "+c.n+"! Alguma dúvida sobre o carro que você curtiu"+c.carP+"? Pode me perguntar por aqui."}
 ],
 d7:[
- function(c){return c.s+", "+c.n+"! Já está chegando o dia da sua visita, falta só uma semana: "+c.q+c.h+". Se quiser, te mando umas fotos e um vídeo do carro que você curtiu"+c.carP+" pra você ir conhecendo antes de vir. Quer?"},
- function(c){return"Oi, "+c.n+"! Tudo bem? Falta uma semana pra sua visita e queria saber se você prefere que eu te adiante fotos e vídeo por aqui. Assim você já chega sabendo o que mais te agradou 😉"}
+ function(c){return c.s+", "+c.n+"! Falta uma semana pra sua visita. Quer que eu te mande fotos e vídeo do carro"+c.carP+" antes de vir?"},
+ function(c){return"Oi, "+c.n+"! Separei umas novidades do estoque. Posso te mandar pra você ir vendo?"}
 ],
 d5:[
- function(c){return"Oi, "+c.n+"! Dei uma olhada no estoque hoje e lembrei de você. Continua com o mesmo carro em mente"+c.carP+" ou apareceu algum outro que te chamou atenção? Me conta que eu já deixo separado pra sua visita, "+c.q+"."},
- function(c){return c.s+", "+c.n+"! Como estão as coisas? Estou passando só pra saber se ficou alguma dúvida sobre os carros ou sobre as condições de pagamento. Quanto mais eu souber, melhor consigo preparar a sua visita de "+c.q+"."}
+ function(c){return"Oi, "+c.n+"! Continua de olho no mesmo carro"+c.carP+" ou algum outro te chamou atenção?"},
+ function(c){return c.s+", "+c.n+"! Ficou alguma dúvida sobre valores ou pagamento? Já adianto pra sua visita."}
 ],
 d3:[
- function(c){
-   var t=c.troca?"Pra avaliar o carro da troca"+c.trocaP+", me manda umas fotos e a quilometragem atual que eu já deixo encaminhado.":"Se você tiver carro pra dar na troca, me manda modelo, ano e quilometragem que eu já adianto a avaliação.";
-   var f=c.fin?" E como você pensa em financiar, me conta mais ou menos a entrada que pensou"+(c.parc?" (você tinha comentado de uma parcela em torno de R$ "+c.parc+")":"")+", que eu já deixo uma simulação pronta.":"";
-   return c.s+", "+c.n+"! Pra sua visita render e você não perder tempo na loja, posso adiantar algumas coisas por aqui. "+t+f+" Sem compromisso, é só pra agilizar!"},
- function(c){
-   return"Oi, "+c.n+", tudo bem? Faltam só 3 dias pra sua visita! "+(c.fin?(c.parc?"Você tinha comentado de uma parcela em torno de R$ "+c.parc+", certo? Já deixo uma simulação nesse formato pra você ver aqui na loja.":"Já vou deixando uma simulação de financiamento pronta. Tem alguma parcela em mente que fique confortável pra você?"):"Quer que eu já deixe as condições de pagamento anotadas pra quando você chegar?")+" É só me falar que eu adianto tudo por aqui."}
+ function(c){return"Oi, "+c.n+"! Faltam 3 dias. "+(c.troca?"Me manda umas fotos do carro da troca"+c.trocaP+" que já adianto a avaliação.":c.fin?"Já posso deixar uma simulação do financiamento pronta"+(c.parc?", na parcela de R$ "+c.parc:"")+". Quer?":"Se tiver carro na troca, me manda modelo e ano que já avalio.")},
+ function(c){return c.s+", "+c.n+"! Quer que eu já deixe as condições anotadas pra quando você chegar?"}
 ],
 d2:[
- function(c){return c.s+", "+c.n+"! Faltam 2 dias pra sua visita, "+c.q+c.h+". Tá tudo certo por aí? Se precisar da localização da loja ou de alguma orientação pra chegar, me fala que eu te mando."},
- function(c){return"Oi, "+c.n+"! Passando só pra deixar combinado: sua visita é "+c.q+c.h+". Se bater qualquer dúvida de última hora, pode me chamar. Vou ficar te esperando 😊"}
+ function(c){return c.s+", "+c.n+"! Faltam 2 dias pra sua visita, "+c.q+c.h+". Precisa da localização da loja?"},
+ function(c){return"Oi, "+c.n+"! Tá tudo certo pra "+c.q+c.h+"? Vou te esperar 😊"}
 ],
 d1:[
- function(c){return c.s+", "+c.n+"! Passando pra lembrar que amanhã é o dia da sua visita"+c.h+". Posso contar com você? Se der qualquer imprevisto, é só me avisar que a gente remarca sem problema."},
- function(c){return"Oi, "+c.n+"! Tá tudo pronto pra te receber amanhã"+c.h+". Vou deixar o carro que você curtiu"+c.carP+" no ponto pra você ver com calma. Me confirma aqui que você consegue vir?"}
+ function(c){return c.s+", "+c.n+"! Amanhã é a sua visita"+c.h+". Posso contar com você?"},
+ function(c){return"Oi, "+c.n+"! Tudo pronto pra te receber amanhã"+c.h+". Me confirma que consegue vir?"}
 ],
 d0:[
- function(c){return c.s+", "+c.n+"! Hoje é o dia! 😊 Te espero"+c.h+" aqui na Fenômenos Car. Quando estiver saindo ou chegando, me dá um toque que eu já te recebo. Até já!"},
- function(c){return c.s+", "+c.n+"! Tudo certo pra hoje? Estou te esperando"+c.h+" aqui na loja. Se tiver qualquer dificuldade pra chegar, me avisa que eu te ajudo. Até logo!"}
+ function(c){return c.s+", "+c.n+"! Hoje é o dia 😊 Te espero"+c.h+" aqui na Fenômenos Car. Me dá um toque quando chegar!"},
+ function(c){return c.s+", "+c.n+"! Tudo certo pra hoje"+c.h+"? Estou te esperando aqui na loja."}
 ]
 };
 function stageLabel(id){
@@ -121,36 +116,8 @@ window.aqBtn=function(l){
   if(!active(l))return"";
   var its=items(l),td=today(),n=its.length,s=0,due=false;
   its.forEach(function(it){if(sent(l,it.id))s++;else if(diff(it.dt,td)==0)due=true});
-  return"<button class='agt aqt' data-aq='"+l.id+"'>💬 Aquecimento · "+s+"/"+n+(due?" <i class='aqdot'></i>":"")+"</button>"
+  return"<button class='aqt' data-aq='"+l.id+"' title='Mensagens de aquecimento ("+s+"/"+n+")' aria-label='Mensagens de aquecimento'>💬"+(due?"<i class='aqdot'></i>":"")+"</button>"
 };
-
-/* ================= CARTÃO "HOJE" NO DASHBOARD ================= */
-function hoje(){
-  var box=ge("aqh");if(!box)return;
-  var td=today(),rows=[];
-  leads.forEach(function(l){
-    if(!active(l))return;
-    items(l).forEach(function(it,i){if(diff(it.dt,td)==0&&!sent(l,it.id))rows.push({l:l,it:it,i:i})})
-  });
-  if(!rows.length){box.hidden=true;box.innerHTML="";return}
-  box.hidden=false;
-  box.innerHTML="<h2>💬 Mensagens de aquecimento de hoje <span class='aqc'>"+rows.length+"</span></h2>"+
-   "<div class='ss' style='margin:-8px 0 12px'>Toque em WhatsApp, revise e envie. Depois marque “Enviei”.</div>"+
-   rows.map(function(r){
-    var l=r.l,t=textOf(l,r.it,r.i),w=waUrl(l,t);
-    return"<div class='aqr' data-l='"+l.id+"' data-i='"+r.it.id+"'><div class='aqh1'><b>"+esc(l.nome)+"</b><small>"+stageLabel(r.it.id)+" · visita "+fmtAg(l.ag,l.hr)+"</small></div>"+
-     "<div class='aqt2'>"+esc(t)+"</div>"+
-     "<div class='aqb'><button type='button' data-a='cp'>Copiar</button>"+(w?"<a data-a='wa' target='_blank' rel='noopener' href='"+w+"'>WhatsApp</a>":"")+(MSG[r.it.id].length>1?"<button type='button' data-a='alt'>↻ Outra versão</button>":"")+"<button type='button' data-a='ok' class='pri'>✓ Enviei</button></div></div>"
-   }).join("")
-}
-function act(e,getL){
-  var b=e.target.closest("[data-a]");if(!b)return;
-  var a=b.dataset.a,w=b.closest("[data-i]"),id=w&&w.dataset.i,l=getL(b);if(!l||!l.aq||!id)return;
-  if(a=="cp"){var tx=w.querySelector(".aqt2");copy(tx?tx.textContent:"",b)}
-  else if(a=="alt")alt(l,id);
-  else if(a=="ok")mark(l,id)
-}
-if(ge("aqh"))ge("aqh").addEventListener("click",function(e){act(e,function(b){return find(b.closest("[data-l]").dataset.l)})});
 
 /* ================= JANELA COM A SEQUÊNCIA ================= */
 var AQ={id:null,op:null},mod=ge("aqm");
@@ -185,7 +152,6 @@ if(mod){
 window.aqRender=function(){
   leads.forEach(function(l){if(ensure(l))dirty=true});
   if(dirty){dirty=false;save()}
-  hoje()
 };
 
 /* vira o dia com o painel aberto: atualiza sozinho */

@@ -25,10 +25,10 @@ function render(){
   var rows=leads.filter(function(l){return flt=="todos"||(flt=="vendido"?l.res=="vendido":l.st==flt)});
   var h=rows.map(function(l){
     var d=String(l.num).replace(/\D/g,"");if(d.length<=11)d="55"+d;
-    return "<tr><td><b>"+esc(l.nome)+"</b></td>"+
+    return "<tr><td><b>"+esc(l.nome)+"</b>"+(l.st=="agendado"&&window.aqBtn?window.aqBtn(l):"")+"</td>"+
     "<td><a class='wa' target='_blank' rel='noopener' href='https://wa.me/"+d+"'>"+esc(l.num)+"</a></td>"+
     "<td>"+esc(l.cid)+"</td><td>"+esc(l.plat||"—")+"</td><td>"+esc(l.int)+"</td><td>"+(esc(l.troca)||"—")+"</td><td>"+(l.inv?"R$ "+esc(l.inv):"—")+"</td><td>"+pagTxt(l)+"</td>"+
-    "<td><button class='pill' data-stid='"+l.id+"' style='background:"+cols[l.st]+"'>"+lbl[l.st]+" ▾</button>"+(l.st=="agendado"?"<button class='agt' data-sched='"+l.id+"'>📅 "+(l.ag?fmtAg(l.ag,l.hr):"Definir horário")+"</button>"+(window.aqBtn?window.aqBtn(l):""):"")+(l.st=="veio"?"<button class='agt' data-vis='"+l.id+"'>🏬 "+(l.vd?fmtAg(l.vd):"Definir dia")+"</button><button class='agt' data-vend='"+l.id+"'>🧑‍💼 "+(l.vv?esc(l.vv):"Escolher vendedor")+"</button>":"")+(l.st=="consultor"?"<button class='agt' data-cons='"+l.id+"'>👤 "+(l.co?esc(l.co):"Escolher consultor")+"</button>":"")+"</td><td>"+resBtn(l)+"</td><td style='white-space:nowrap'><button class='x' data-edit='"+l.id+"' title='Editar'>✎</button><button class='x' data-del='"+l.id+"' title='Excluir'>✕</button></td></tr>";
+    "<td><button class='pill' data-stid='"+l.id+"' style='background:"+cols[l.st]+"'>"+lbl[l.st]+" ▾</button>"+(l.st=="agendado"?"<button class='agt' data-sched='"+l.id+"'>📅 "+(l.ag?fmtAg(l.ag,l.hr):"Definir horário")+"</button>":"")+(l.st=="veio"?"<button class='agt' data-vis='"+l.id+"'>🏬 "+(l.vd?fmtAg(l.vd):"Definir dia")+"</button><button class='agt' data-vend='"+l.id+"'>🧑‍💼 "+(l.vv?esc(l.vv):"Escolher vendedor")+"</button>":"")+(l.st=="consultor"?"<button class='agt' data-cons='"+l.id+"'>👤 "+(l.co?esc(l.co):"Escolher consultor")+"</button>":"")+"</td><td>"+resBtn(l)+"</td><td style='white-space:nowrap'><button class='x' data-edit='"+l.id+"' title='Editar'>✎</button><button class='x' data-del='"+l.id+"' title='Excluir'>✕</button></td></tr>";
   }).join("");
   document.getElementById("tb").innerHTML=h||"<tr><td colspan='11' class='emp'>Nenhum lead por aqui ainda.</td></tr>";repR();if(window.aqRender)aqRender();
 }
