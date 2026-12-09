@@ -4,8 +4,8 @@ leads.forEach(function(l){if(l.st=="novo")l.st="em_contato";if(l.st=="vendido"){
 function save(){try{localStorage.setItem(KEY,JSON.stringify(leads))}catch(e){}}
 function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var names={todos:"Todos os leads",agendado:"Leads agendados",veio:"Leads que vieram na loja",vendido:"Leads vendidos"};
-var cols={em_contato:"#3b6fe0",consultor:"#8b5cf6",agendado:"#e8a200",veio:"#12a150",vendido:"#0d9488",perdido:"#8e8e93"};
-var lbl={em_contato:"Em contato",consultor:"Com consultor",agendado:"Agendado",veio:"Veio na loja",vendido:"Vendido",perdido:"Perdido"};
+var cols={em_contato:"#3b6fe0",consultor:"#8b5cf6",agendado:"#e8a200",veio:"#12a150",nao_veio:"#e5372b",vendido:"#0d9488",perdido:"#8e8e93"};
+var lbl={em_contato:"Em contato",consultor:"Com consultor",agendado:"Agendado",veio:"Veio na loja",nao_veio:"Não veio",vendido:"Vendido",perdido:"Perdido"};
 function pagTxt(l){if(l.pag!="financiado")return l.pag=="avista"?"À vista":"—";var s="Financiado<br><small style='color:var(--mu)'>"+(l.ent=="zero"?"100% financiamento":"Com entrada"+(l.val?" R$ "+esc(l.val):""));if(l.parc)s+=" · parcela R$ "+esc(l.parc);return s+"</small>"}
 function resBtn(l){
   if(l.res=="vendido")return "<button class='pill' data-res='"+l.id+"' style='background:"+cols.vendido+"'>✓ Vendido"+(l.vend?" · "+esc(l.vend):"")+" ▾</button>";
@@ -90,7 +90,7 @@ f0.addEventListener("change",function(e){if(e.target.name=="st")colorSt(e.target
 f0.addEventListener("reset",function(){setTimeout(function(){colorSt(f0.elements.st);updAg(f0)},0)});
 f0.addEventListener("click",function(e){if(e.target.classList.contains("agc"))editAg(f0);if(e.target.classList.contains("cch"))editCo(f0);if(e.target.classList.contains("vch"))editVd(f0)});
 var sm=document.getElementById("sm"),smcb=null,smb=null;
-sm.innerHTML=["em_contato","consultor","agendado","veio"].map(function(k){return "<button data-s='"+k+"'><i style='background:"+cols[k]+"'></i>"+lbl[k]+"<em>✓</em></button>"}).join("");
+sm.innerHTML=["em_contato","consultor","agendado","veio","nao_veio"].map(function(k){return "<button data-s='"+k+"'><i style='background:"+cols[k]+"'></i>"+lbl[k]+"<em>✓</em></button>"}).join("");
 function openSm(b,cur,cb){smcb=cb;smb=b;sm.querySelectorAll("button").forEach(function(x){x.classList.toggle("cur",x.dataset.s==cur)});var r=b.getBoundingClientRect();sm.style.minWidth=Math.max(190,r.width)+"px";sm.hidden=false;var h=sm.offsetHeight,w=sm.offsetWidth;sm.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+"px";var t=r.bottom+6;if(t+h>innerHeight-8)t=Math.max(8,r.top-h-6);sm.style.top=t+"px"}
 sm.addEventListener("click",function(e){var bt=e.target.closest("button"),s=bt&&bt.dataset.s;if(!s)return;sm.hidden=true;if(smcb)smcb(s)});
 document.addEventListener("click",function(e){if(!sm.contains(e.target)&&!e.target.dataset.stid)sm.hidden=true});

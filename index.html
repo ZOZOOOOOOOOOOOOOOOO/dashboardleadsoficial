@@ -46,7 +46,7 @@
 <label class="fin2" style="display:none">Valor de entrada (R$)<input name="val" inputmode="decimal" placeholder="Ex.: 15.000"></label>
 <label class="fin" style="display:none">Parcela pretendida (R$)<input name="parc" inputmode="decimal" placeholder="Ex.: 1.500"></label>
 <label>Plataforma de origem<select name="plat"><option>Facebook</option><option>Instagram</option><option>WhatsApp</option></select></label>
-<label>Status<select name="st"><option value="em_contato">Em contato</option><option value="consultor">Com consultor</option><option value="agendado">Agendado</option><option value="veio">Veio na loja</option></select><input name="ag" style="display:none"><input name="hr" style="display:none"><input name="co" style="display:none"><button type="button" class="agc" hidden></button><button type="button" class="cch" hidden></button><input name="vd" style="display:none"><input name="vv" style="display:none"><button type="button" class="vch" hidden></button></label>
+<label>Status<select name="st"><option value="em_contato">Em contato</option><option value="consultor">Com consultor</option><option value="agendado">Agendado</option><option value="veio">Veio na loja</option><option value="nao_veio">Não veio</option></select><input name="ag" style="display:none"><input name="hr" style="display:none"><input name="co" style="display:none"><button type="button" class="agc" hidden></button><button type="button" class="cch" hidden></button><input name="vd" style="display:none"><input name="vv" style="display:none"><button type="button" class="vch" hidden></button></label>
 <div class="full"><button type="reset" class="btn g">Limpar</button><button class="btn">Salvar lead</button></div>
 </form>
 </div>
@@ -121,7 +121,7 @@ Se precisar de qualquer coisa, salve meu contato! Estou aqui à disposição par
 <div id='sch' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Agendar visita'><h3>Agendar visita</h3><div class='ss' id='sn'></div><div class='cm'><button type='button' id='cp1' aria-label='Mês anterior'>‹</button><b id='mt'></b><button type='button' id='cn1' aria-label='Próximo mês'>›</button></div><div class='cg' id='cg'></div><div class='tw2'><div class='wh' id='wh1' tabindex='0' role='listbox' aria-label='Hora'></div><div class='col'>:</div><div class='wh' id='wh2' tabindex='0' role='listbox' aria-label='Minutos'></div></div><div class='ac2'><button type='button' class='btn g' id='sx'>Cancelar</button><button type='button' class='btn' id='so'></button></div></div></div>
 
 <div id='sty' hidden role='dialog' aria-modal='true' aria-label='Resumo do mês'><div class='sy-bl b1'></div><div class='sy-bl b2'></div><div class='sy-pb' id='sty-pb'></div><button type='button' class='sy-x' id='sty-x' aria-label='Fechar resumo'>✕</button><div class='sy-sl' id='sty-sl' aria-live='polite'></div></div>
-<script src="js/app.js?v=4"></script>
+<script src="js/app.js?v=5"></script>
 <script src="js/supabase.js?v=3"></script>
 <script src="js/sync.js?v=3"></script>
 <script src="js/lembretes.js?v=4"></script>
