@@ -13,10 +13,10 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
-<div class='tabs'><button class='tb on'>Dashboard</button><button class='tb'>Follow-Up</button><button class='tb'>Relatório</button></div>
+<div class='tabs'><button class='tb on'>Dashboard</button><button class='tb'>Follow-Up</button><button class='tb'>Relatório</button><button class='tb'>Resumo</button></div>
 <div class='pg' id='pg'>
 <section class='sl'>
 <div class="w">
@@ -102,6 +102,13 @@ Se precisar de qualquer coisa, salve meu contato! Estou aqui à disposição par
 <div class='card'><h2>Detalhe das visitas</h2><div id='rls'></div></div>
 </div>
 </section>
+<section class='sl'>
+<div class='w'>
+<header><div><h1>Resumo do mês</h1><div class='sub'>Seu mês em formato de story · toque no cartão para assistir</div></div></header>
+<div class='rpn'><button type='button' id='qpv' aria-label='Mês anterior'>‹</button><b id='qmo'></b><button type='button' id='qnx' aria-label='Próximo mês'>›</button></div>
+<button type='button' class='qcard' id='qgo'></button>
+</div>
+</section>
 </div>
 <div class='md' id='md' hidden><div class='mc'><h2>Editar lead</h2><div id='efw'></div></div></div>
 <div id='sm' hidden></div>
@@ -113,9 +120,11 @@ Se precisar de qualquer coisa, salve meu contato! Estou aqui à disposição par
 <div id='mpk' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Escolher mês'><h3>Escolher mês</h3><div class='ss'>Toque no mês que quer ver no relatório</div><div class='cm'><button type='button' id='mpp' aria-label='Ano anterior'>‹</button><b id='mpy'></b><button type='button' id='mpn' aria-label='Próximo ano'>›</button></div><div class='mg' id='mpg'></div><div class='ac2'><button type='button' class='btn g' id='mpx'>Cancelar</button><button type='button' class='btn' id='mph'>Mês atual</button></div></div></div>
 <div id='sch' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Agendar visita'><h3>Agendar visita</h3><div class='ss' id='sn'></div><div class='cm'><button type='button' id='cp1' aria-label='Mês anterior'>‹</button><b id='mt'></b><button type='button' id='cn1' aria-label='Próximo mês'>›</button></div><div class='cg' id='cg'></div><div class='tw2'><div class='wh' id='wh1' tabindex='0' role='listbox' aria-label='Hora'></div><div class='col'>:</div><div class='wh' id='wh2' tabindex='0' role='listbox' aria-label='Minutos'></div></div><div class='ac2'><button type='button' class='btn g' id='sx'>Cancelar</button><button type='button' class='btn' id='so'></button></div></div></div>
 
-<script src="js/app.js?v=3"></script>
+<div id='sty' hidden role='dialog' aria-modal='true' aria-label='Resumo do mês'><div class='sy-bl b1'></div><div class='sy-bl b2'></div><div class='sy-pb' id='sty-pb'></div><button type='button' class='sy-x' id='sty-x' aria-label='Fechar resumo'>✕</button><div class='sy-sl' id='sty-sl' aria-live='polite'></div></div>
+<script src="js/app.js?v=4"></script>
 <script src="js/supabase.js?v=3"></script>
 <script src="js/sync.js?v=3"></script>
 <script src="js/lembretes.js?v=4"></script>
+<script src="js/resumo.js?v=1"></script>
 </body>
 </html>

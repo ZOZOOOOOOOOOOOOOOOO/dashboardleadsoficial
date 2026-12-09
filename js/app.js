@@ -44,7 +44,7 @@ document.getElementById("tb").addEventListener("change",function(e){
 });
 document.getElementById("tb").addEventListener("click",function(e){
   var t=e.target;if(t.dataset.edit){openEdit(t.dataset.edit);return}
-  if(t.dataset.res){var lr=leads.filter(function(l){return l.id==t.dataset.res})[0];if(!lr)return;openRes(lr.nome,lr.res,lr.vend,function(r,v){leads.forEach(function(l){if(l.id==lr.id){l.res=r;l.vend=v}});save();render()});return}
+  if(t.dataset.res){var lr=leads.filter(function(l){return l.id==t.dataset.res})[0];if(!lr)return;openRes(lr.nome,lr.res,lr.vend,function(r,v){leads.forEach(function(l){if(l.id==lr.id){l.res=r;l.vend=v;l.dv=r=="vendido"?(l.dv||iso(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())):""}});save();render()});return}
   if(t.dataset.vis){var lv=leads.filter(function(l){return l.id==t.dataset.vis})[0];if(!lv)return;visVend(lv.nome,lv.vd,lv.vv,function(d,w){leads.forEach(function(l){if(l.id==lv.id){l.vd=d;l.vv=w}});save();render()});return}
   if(t.dataset.vend){var lw=leads.filter(function(l){return l.id==t.dataset.vend})[0];if(!lw)return;openCons(lw.nome,lw.vv,function(w){leads.forEach(function(l){if(l.id==lw.id)l.vv=w});save();render()},true);return}
   if(t.dataset.cons){var cl0=leads.filter(function(l){return l.id==t.dataset.cons})[0];if(!cl0)return;openCons(cl0.nome,cl0.co,function(c){leads.forEach(function(l){if(l.id==cl0.id){l.st="consultor";l.co=c;l.ag="";l.hr="";l.vd=""}});save();render()});return}
