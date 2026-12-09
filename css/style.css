@@ -376,3 +376,5 @@ body.lk{overflow:hidden}
 #aqh .aqt2{background:var(--card)}
 .aqt{background:none;border:0;padding:0 0 0 6px;margin:0;font-size:17px;line-height:1;cursor:pointer;vertical-align:middle;position:relative}
 .aqt .aqdot{position:absolute;top:-2px;right:-3px;width:9px;height:9px;margin:0}
+.aqtop{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 13px}
+.aqtop b{display:block;font-size:14px}.aqtop small{color:var(--mu);font-size:12px}

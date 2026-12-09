@@ -36,38 +36,45 @@ function qd(V,ref){
    c.h = " às 10h" · c.carP = " (Onix 2022)" · c.trocaP = " (Gol 2015)" · c.fin = financia?  */
 var MSG={
 c:[
- function(c){return c.s+", "+c.n+"! Sua visita ficou marcada para "+c.q+c.h+" aqui na Fenômenos Car. Qualquer imprevisto, me avisa 😊"},
- function(c){return"Combinado, "+c.n+"! Te espero "+c.q+c.h+" na Fenômenos Car. Vou deixar tudo separado pra você."}
+ function(c){return c.s+", "+c.n+"! Sua visita ficou marcada para "+c.q+c.h+" aqui na Fenômenos Car. Qualquer imprevisto, é só me avisar, "+c.t+"."},
+ function(c){return"Combinado, "+c.n+"! Te espero "+c.q+c.h+" na Fenômenos Car. Vou deixar tudo separado pra você, "+c.t+"."}
 ],
 d10:[
- function(c){return"Oi, "+c.n+"! Tudo bem? Passando pra dizer que já anotei sua visita, "+c.q+c.h+". Qualquer dúvida até lá, me chama!"},
- function(c){return c.s+", "+c.n+"! Alguma dúvida sobre o carro que você curtiu"+c.carP+"? Pode me perguntar por aqui."}
+ function(c){return"Oi, "+c.n+", tudo bem? Anotei sua visita, "+c.q+c.h+". Qualquer dúvida até lá, me chama, "+c.t+"!"},
+ function(c){return c.s+", "+c.n+"! Alguma dúvida sobre o carro que você curtiu"+c.carP+"? Pode me perguntar por aqui, "+c.t+"."}
 ],
 d7:[
- function(c){return c.s+", "+c.n+"! Falta uma semana pra sua visita. Quer que eu te mande fotos e vídeo do carro"+c.carP+" antes de vir?"},
- function(c){return"Oi, "+c.n+"! Separei umas novidades do estoque. Posso te mandar pra você ir vendo?"}
+ function(c){return c.s+", "+c.n+"! Falta uma semana pra sua visita. Quer que eu te mande fotos e vídeo do carro"+c.carP+" antes de vir, "+c.t+"?"},
+ function(c){return"Oi, "+c.n+"! Separei umas novidades do estoque. Posso te mandar pra você ir vendo, "+c.t+"?"}
 ],
 d5:[
- function(c){return"Oi, "+c.n+"! Continua de olho no mesmo carro"+c.carP+" ou algum outro te chamou atenção?"},
- function(c){return c.s+", "+c.n+"! Ficou alguma dúvida sobre valores ou pagamento? Já adianto pra sua visita."}
+ function(c){return"Oi, "+c.n+"! Continua de olho no mesmo carro"+c.carP+", "+c.t+", ou algum outro te chamou atenção?"},
+ function(c){return c.s+", "+c.n+"! Ficou alguma dúvida sobre valores ou pagamento? Já adianto pra sua visita, "+c.t+"."}
 ],
 d3:[
- function(c){return"Oi, "+c.n+"! Faltam 3 dias. "+(c.troca?"Me manda umas fotos do carro da troca"+c.trocaP+" que já adianto a avaliação.":c.fin?"Já posso deixar uma simulação do financiamento pronta"+(c.parc?", na parcela de R$ "+c.parc:"")+". Quer?":"Se tiver carro na troca, me manda modelo e ano que já avalio.")},
- function(c){return c.s+", "+c.n+"! Quer que eu já deixe as condições anotadas pra quando você chegar?"}
+ function(c){return"Oi, "+c.n+"! Faltam 3 dias, "+c.t+". "+(c.troca?"Me manda umas fotos do carro da troca"+c.trocaP+" que já adianto a avaliação.":c.fin?"Já posso deixar uma simulação do financiamento pronta"+(c.parc?", na parcela de R$ "+c.parc:"")+". Quer?":"Se tiver carro na troca, me manda modelo e ano que já avalio.")},
+ function(c){return c.s+", "+c.n+"! Quer que eu já deixe as condições anotadas pra quando você chegar, "+c.t+"?"}
 ],
 d2:[
- function(c){return c.s+", "+c.n+"! Faltam 2 dias pra sua visita, "+c.q+c.h+". Precisa da localização da loja?"},
- function(c){return"Oi, "+c.n+"! Tá tudo certo pra "+c.q+c.h+"? Vou te esperar 😊"}
+ function(c){return c.s+", "+c.n+"! Faltam 2 dias pra sua visita, "+c.q+c.h+". Precisa da localização da loja, "+c.t+"?"},
+ function(c){return"Oi, "+c.n+"! Tá tudo certo pra "+c.q+c.h+", "+c.t+"? Vou te esperar por aqui."}
 ],
 d1:[
- function(c){return c.s+", "+c.n+"! Amanhã é a sua visita"+c.h+". Posso contar com você?"},
- function(c){return"Oi, "+c.n+"! Tudo pronto pra te receber amanhã"+c.h+". Me confirma que consegue vir?"}
+ function(c){return c.s+", "+c.n+"! Amanhã é a sua visita"+c.h+". Posso contar com você, "+c.t+"?"},
+ function(c){return"Oi, "+c.n+"! Tudo pronto pra te receber amanhã"+c.h+". Me confirma que consegue vir, "+c.t+"?"}
 ],
 d0:[
- function(c){return c.s+", "+c.n+"! Hoje é o dia 😊 Te espero"+c.h+" aqui na Fenômenos Car. Me dá um toque quando chegar!"},
- function(c){return c.s+", "+c.n+"! Tudo certo pra hoje"+c.h+"? Estou te esperando aqui na loja."}
+ function(c){return c.s+", "+c.n+"! Hoje é o dia, "+c.t+"! Te espero"+c.h+" aqui na Fenômenos Car. Me dá um toque quando chegar."},
+ function(c){return c.s+", "+c.n+"! Tudo certo pra hoje"+c.h+", "+c.t+"? Estou te esperando aqui na loja."}
 ]
 };
+/* tratamento carinhoso: escolhe pelo nome (masculino/feminino) e varia de uma mensagem para outra */
+var FEM_EXTRA=["beatriz","ingrid","raquel","isabel","carmen","ester","lais","luz","rute","thais","dulce","miriam","cecilia","liz","iris","sol"];
+var MASC_A=["luca","joshua","noa"];
+function fem(nome){var w=String(nome||"").trim().split(/\s+/)[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  if(FEM_EXTRA.indexOf(w)>-1)return true;if(MASC_A.indexOf(w)>-1)return false;return /a$/.test(w)}
+var TRAT_M=["meu amigo","amigo","meu querido","parceiro","meu caro"],TRAT_F=["minha amiga","amiga","minha querida","querida"];
+function trat(l,idx){var L=fem(l.nome)?TRAT_F:TRAT_M,k=((Math.abs(+l.id||0)%9973)+idx*3+(l.aq&&l.aq.v&&l.aq.v[""]||0))%L.length;return L[k]}
 function stageLabel(id){
   if(id=="c")return"Confirmação do agendamento";
   if(id=="d0")return"Dia da visita";
@@ -94,12 +101,12 @@ function items(l){
   return out
 }
 function sent(l,id){return l.aq.d.indexOf(id)>-1}
-function ctx(l,it){
+function ctx(l,it,idx){
   var V=parse(l.ag),car=String(l.int||"").trim(),tr=String(l.troca||"").trim();
-  return{n:pn(l.nome),s:saud(),q:qd(V,it.dt),h:hr(l.hr),carP:car?" ("+car+")":"",troca:tr,trocaP:tr?" ("+tr+")":"",fin:l.pag=="financiado",parc:String(l.parc||"").trim()}
+  return{n:pn(l.nome),t:trat(l,(idx||0)+(l.aq.v[it.id]||0)),s:saud(),q:qd(V,it.dt),h:hr(l.hr),carP:car?" ("+car+")":"",troca:tr,trocaP:tr?" ("+tr+")":"",fin:l.pag=="financiado",parc:String(l.parc||"").trim()}
 }
 function variant(l,it,idx){var n=MSG[it.id].length,v=l.aq.v[it.id];if(v==null)v=(Math.abs(+l.id||0)%9973+idx)%n;return v%n}
-function textOf(l,it,idx){return MSG[it.id][variant(l,it,idx)](ctx(l,it))}
+function textOf(l,it,idx){return MSG[it.id][variant(l,it,idx)](ctx(l,it,idx))}
 function waUrl(l,msg){var d=String(l.num||"").replace(/\D/g,"");if(!d)return"";if(d.length<=11)d="55"+d;return"https://wa.me/"+d+"?text="+encodeURIComponent(msg)}
 function copy(t,b){
   var ok=function(){var o=b.textContent;b.textContent="Copiado ✓";setTimeout(function(){b.textContent=o},1500)};
@@ -123,19 +130,19 @@ window.aqBtn=function(l){
 var AQ={id:null,op:null},mod=ge("aqm");
 function mRender(){
   var l=find(AQ.id);if(!l||!l.aq||!active(l)){mClose();return}
-  var its=items(l),td=today();
-  if(!AQ.op){AQ.op={};its.forEach(function(it){if(diff(it.dt,td)==0&&!sent(l,it.id))AQ.op[it.id]=1})}
+  var its=items(l),td=today(),cur=-1,nx=-1,i;
+  for(i=0;i<its.length;i++){var d=diff(its[i].dt,td);if(d==0)cur=i;else if(d>0&&nx<0)nx=i}
   ge("aqn").textContent=l.nome+" · visita "+fmtAg(l.ag,l.hr);
-  ge("aql").innerHTML=its.map(function(it,i){
-    var d=diff(it.dt,td),ok=sent(l,it.id),cls=ok?"ok":d==0?"hj":d<0?"ps":"",
-        tag=ok?"✓ Enviada":d==0?"Hoje":d<0?"Passou":"em "+d+(d>1?" dias":" dia"),body;
-    if(d<0&&!ok)body="<div class='aqn'>Esse dia já passou, a mensagem não vale mais.</div>";
-    else{
-      var t=textOf(l,it,i),w=waUrl(l,t);
-      body="<div class='aqt2'>"+esc(t)+"</div><div class='aqb'><button type='button' data-a='cp'>Copiar</button>"+(w?"<a data-a='wa' target='_blank' rel='noopener' href='"+w+"'>WhatsApp</a>":"")+(MSG[it.id].length>1?"<button type='button' data-a='alt'>↻ Outra versão</button>":"")+"<button type='button' data-a='ok'"+(ok?"":" class='pri'")+">"+(ok?"Desfazer":"✓ Enviei")+"</button></div>"
-    }
-    return"<details class='aqi "+cls+"' data-i='"+it.id+"'"+(AQ.op[it.id]?" open":"")+"><summary><span><b>"+stageLabel(it.id)+"</b><small>"+fmtAg(isoD(it.dt))+"</small></span><span class='aqs'>"+tag+"</span></summary>"+body+"</details>"
-  }).join("")
+  var h="";
+  if(cur>-1){
+    var it=its[cur],ok=sent(l,it.id),t=textOf(l,it,cur),w=waUrl(l,t);
+    h="<div class='aqi hj"+(ok?" ok":"")+"'><div class='aqtop'><span><b>"+stageLabel(it.id)+"</b><small>Hoje · mensagem "+(cur+1)+" de "+its.length+"</small></span>"+(ok?"<span class='aqs'>✓ Enviada</span>":"")+"</div>"+
+      "<div class='aqt2'>"+esc(t)+"</div><div class='aqb'><button type='button' data-a='cp'>Copiar</button>"+(w?"<a data-a='wa' target='_blank' rel='noopener' href='"+w+"'>WhatsApp</a>":"")+(MSG[it.id].length>1?"<button type='button' data-a='alt'>↻ Outra versão</button>":"")+"<button type='button' data-a='ok'"+(ok?"":" class='pri'")+">"+(ok?"Desfazer":"✓ Enviei")+"</button></div></div>";
+    h=h.replace("<div class='aqi hj","<div data-i='"+it.id+"' class='aqi hj")
+  }else{
+    h="<div class='aqi'><div class='aqn' style='margin:12px 13px'>Hoje não tem mensagem para este cliente."+(nx>-1?" Próxima: <b>"+stageLabel(its[nx].id)+"</b>, "+fmtAg(isoD(its[nx].dt))+".":"")+"</div></div>"
+  }
+  ge("aql").innerHTML=h
 }
 function mRefresh(){if(mod&&!mod.hidden)mRender()}
 function mClose(){if(!mod)return;mod.hidden=true;document.body.classList.remove("lk");AQ.id=null;AQ.op=null}
