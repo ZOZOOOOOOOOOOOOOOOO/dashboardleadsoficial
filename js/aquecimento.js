@@ -22,6 +22,7 @@ function cap(w){return w?w.charAt(0).toUpperCase()+w.slice(1).toLowerCase():""}
 function pn(nome){var w=String(nome||"").trim().split(/\s+/)[0]||"";return w.split("-").map(cap).join("-")}
 function saud(){var h=new Date().getHours();return h<12?"Bom dia":h<18?"Boa tarde":"Boa noite"}
 function hr(h){var m=String(h||"").match(/^(\d{1,2}):(\d{2})/);if(!m)return"";return " às "+(+m[1])+"h"+(m[2]=="00"?"":m[2])}
+function hs(t){t=String(t);var h=5381;for(var i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return h}
 function find(id){for(var i=0;i<leads.length;i++)if(leads[i].id==id)return leads[i];return null}
 
 /* "para ___": hoje, amanhã ou o dia da semana, conforme o dia em que a mensagem é enviada */
@@ -37,35 +38,67 @@ function qd(V,ref){
 var MSG={
 c:[
  function(c){return c.s+", "+c.n+"! Sua visita ficou marcada para "+c.q+c.h+" aqui na Fenômenos Car. Qualquer imprevisto, é só me avisar, "+c.t+"."},
- function(c){return"Combinado, "+c.n+"! Te espero "+c.q+c.h+" na Fenômenos Car. Vou deixar tudo separado pra você, "+c.t+"."}
+ function(c){return"Combinado, "+c.n+"! Te espero "+c.q+c.h+" na Fenômenos Car. Vou deixar tudo separado pra você, "+c.t+"."},
+ function(c){return"Oi, "+c.n+"! Deixei você agendado para "+c.q+c.h+". Se precisar mudar o horário, me fala por aqui que a gente ajusta."},
+ function(c){return c.s+"! "+c.n+", confirmando seu horário aqui na Fenômenos Car: "+c.q+c.h+". Fico no aguardo, qualquer coisa me chama."},
+ function(c){return"Perfeito, "+c.n+"! Está tudo anotado aqui, sua visita é "+c.q+c.h+". Vai ser um prazer te receber, "+c.t+"."},
+ function(c){return"Olá, "+c.n+"! Passando pra confirmar sua visita, "+c.q+c.h+", na Fenômenos Car. Se algo mudar, é só me avisar."}
 ],
 d10:[
  function(c){return"Oi, "+c.n+", tudo bem? Anotei sua visita, "+c.q+c.h+". Qualquer dúvida até lá, me chama, "+c.t+"!"},
- function(c){return c.s+", "+c.n+"! Alguma dúvida sobre o carro que você curtiu"+c.carP+"? Pode me perguntar por aqui, "+c.t+"."}
+ function(c){return c.s+", "+c.n+"! Alguma dúvida sobre o carro que você curtiu"+c.carP+"? Pode me perguntar por aqui, "+c.t+"."},
+ function(c){return"Olá, "+c.n+"! Só passando pra lembrar da nossa visita, "+c.q+c.h+". Se quiser ir adiantando alguma coisa, estou por aqui."},
+ function(c){return c.s+"! "+c.n+", tudo certo por aí? Sua visita está marcada para "+c.q+c.h+". Qualquer dúvida até lá, é só chamar."},
+ function(c){return"E aí, "+c.n+", como você está? Seu horário continua reservado, "+c.q+c.h+". Quando quiser conversar sobre o carro"+c.carP+", me chama."},
+ function(c){return"Oi, "+c.n+"! Seguimos com a visita marcada, "+c.q+c.h+". Se tiver alguma pergunta sobre o carro ou sobre pagamento, pode mandar aqui, "+c.t+"."}
 ],
 d7:[
  function(c){return c.s+", "+c.n+"! Falta uma semana pra sua visita. Quer que eu te mande fotos e vídeo do carro"+c.carP+" antes de vir, "+c.t+"?"},
- function(c){return"Oi, "+c.n+"! Separei umas novidades do estoque. Posso te mandar pra você ir vendo, "+c.t+"?"}
+ function(c){return"Oi, "+c.n+"! Separei umas opções do estoque. Posso te mandar pra você ir vendo, "+c.t+"?"},
+ function(c){return"Olá, "+c.n+"! Daqui a uma semana a gente se vê. Quer que eu adiante fotos e um vídeo do carro"+c.carP+"?"},
+ function(c){return c.s+"! "+c.n+", falta uma semana pra sua visita. Quer dar uma olhada em outras opções do estoque antes de vir?"},
+ function(c){return"Oi, "+c.n+", tudo bem? Faltando uma semana pra visita, quero te deixar à vontade pra tirar dúvidas. Posso te mandar fotos do carro"+c.carP+"?"},
+ function(c){return c.n+", seu horário está marcado, "+c.q+c.h+"! Se quiser, já te adianto vídeos e fotos do carro"+c.carP+" por aqui."}
 ],
 d5:[
  function(c){return"Oi, "+c.n+"! Continua de olho no mesmo carro"+c.carP+", "+c.t+", ou algum outro te chamou atenção?"},
- function(c){return c.s+", "+c.n+"! Ficou alguma dúvida sobre valores ou pagamento? Já adianto pra sua visita, "+c.t+"."}
+ function(c){return c.s+", "+c.n+"! Ficou alguma dúvida sobre valores ou pagamento? Já adianto pra sua visita, "+c.t+"."},
+ function(c){return"Olá, "+c.n+"! Faltam 5 dias pra nossa conversa aqui na loja. Quer que eu já veja as condições de pagamento pra você?"},
+ function(c){return c.s+"! "+c.n+", queria saber se você ainda tem interesse no carro"+c.carP+" ou se prefere que eu separe outras opções pra te mostrar."},
+ function(c){return"Oi, "+c.n+", tudo bem? Se tiver alguma dúvida sobre o carro, a documentação ou a forma de pagamento, pode me perguntar por aqui."},
+ function(c){return"E aí, "+c.n+"! Já pensou em como prefere pagar? Se quiser, adianto uma conta pra você chegar sabendo os valores."}
 ],
 d3:[
  function(c){return"Oi, "+c.n+"! Faltam 3 dias, "+c.t+". "+(c.troca?"Me manda umas fotos do carro da troca"+c.trocaP+" que já adianto a avaliação.":c.fin?"Já posso deixar uma simulação do financiamento pronta"+(c.parc?", na parcela de R$ "+c.parc:"")+". Quer?":"Se tiver carro na troca, me manda modelo e ano que já avalio.")},
- function(c){return c.s+", "+c.n+"! Quer que eu já deixe as condições anotadas pra quando você chegar, "+c.t+"?"}
+ function(c){return c.s+", "+c.n+"! Quer que eu já deixe as condições anotadas pra quando você chegar, "+c.t+"?"},
+ function(c){return"Oi, "+c.n+"! Em 3 dias a gente se encontra. "+(c.troca?"Se puder, me manda umas fotos do seu carro"+c.trocaP+" pra eu ir avaliando.":c.fin?"Posso deixar uma simulação de financiamento pronta pra você, se quiser.":"Tem algum carro pra dar na troca? Se tiver, me passa modelo e ano.")},
+ function(c){return c.s+", "+c.n+"! Faltam três dias pra sua visita. "+(c.troca?"Pode me mandar fotos do seu carro da troca"+c.trocaP+"? Assim adianto a avaliação.":c.fin?"Quer que eu já simule o financiamento"+(c.parc?" na parcela de R$ "+c.parc:"")+" antes de você chegar?":"Se quiser, já vou separando as informações do carro pra você.")},
+ function(c){return"Olá, "+c.n+"! Está chegando o dia da sua visita. Precisa de alguma coisa antes, "+c.t+"? Estou por aqui."},
+ function(c){return"Oi, "+c.n+", tudo bem? Faltam 3 dias. Quer que eu adiante alguma coisa pra sua visita ficar mais rápida?"}
 ],
 d2:[
  function(c){return c.s+", "+c.n+"! Faltam 2 dias pra sua visita, "+c.q+c.h+". Precisa da localização da loja, "+c.t+"?"},
- function(c){return"Oi, "+c.n+"! Tá tudo certo pra "+c.q+c.h+", "+c.t+"? Vou te esperar por aqui."}
+ function(c){return"Oi, "+c.n+"! Tá tudo certo pra "+c.q+c.h+", "+c.t+"? Vou te esperar por aqui."},
+ function(c){return"Olá, "+c.n+"! Daqui a dois dias a gente se vê, "+c.q+c.h+". Se precisar do endereço da loja, me pede que eu mando."},
+ function(c){return c.s+"! "+c.n+", só confirmando que sua visita segue marcada para "+c.q+c.h+". Qualquer mudança, me avisa."},
+ function(c){return"Oi, "+c.n+", tudo bem? Falta pouco pra sua visita, "+c.q+c.h+". Posso te mandar a localização da loja?"},
+ function(c){return"E aí, "+c.n+"! Já estou organizando tudo pra te receber, "+c.q+c.h+". Confirma pra mim que está certo?"}
 ],
 d1:[
  function(c){return c.s+", "+c.n+"! Amanhã é a sua visita"+c.h+". Posso contar com você, "+c.t+"?"},
- function(c){return"Oi, "+c.n+"! Tudo pronto pra te receber amanhã"+c.h+". Me confirma que consegue vir, "+c.t+"?"}
+ function(c){return"Oi, "+c.n+"! Tudo pronto pra te receber amanhã"+c.h+". Me confirma que consegue vir, "+c.t+"?"},
+ function(c){return"Olá, "+c.n+"! Passando pra lembrar que amanhã"+c.h+" te espero aqui na Fenômenos Car. Está confirmado?"},
+ function(c){return c.s+", "+c.n+"! Amanhã é o dia. Sua visita está marcada"+c.h+", tudo certo por aí?"},
+ function(c){return"Oi, "+c.n+", tudo bem? Amanhã"+c.h+" a gente se encontra. Se tiver qualquer imprevisto, me avisa que eu reorganizo."},
+ function(c){return c.n+", só pra deixar combinado: amanhã"+c.h+" estarei te esperando na loja. Pode confirmar pra mim?"}
 ],
 d0:[
  function(c){return c.s+", "+c.n+"! Hoje é o dia, "+c.t+"! Te espero"+c.h+" aqui na Fenômenos Car. Quando chegar, é só me avisar."},
- function(c){return c.s+", "+c.n+"! Tudo certo pra hoje"+c.h+", "+c.t+"? Estou te esperando aqui na loja."}
+ function(c){return c.s+", "+c.n+"! Tudo certo pra hoje"+c.h+", "+c.t+"? Estou te esperando aqui na loja."},
+ function(c){return"Oi, "+c.n+"! Hoje é o dia da sua visita"+c.h+". Já está tudo separado por aqui. Qualquer coisa me chama."},
+ function(c){return c.s+", "+c.n+"! Passando pra avisar que estou te aguardando hoje"+c.h+" na Fenômenos Car. Se atrasar um pouco, sem problema, só me avisa."},
+ function(c){return"Olá, "+c.n+"! Dia de visita! Te espero"+c.h+" aqui na loja. Ao chegar, é só me chamar que já te atendo."},
+ function(c){return c.s+"! "+c.n+", confirmado pra hoje"+c.h+"? Estou na loja te esperando."}
 ]
 };
 /* tratamento gentil: "meu amigo" ou "minha amiga", conforme o nome */
@@ -102,9 +135,9 @@ function items(l){
 function sent(l,id){return l.aq.d.indexOf(id)>-1}
 function ctx(l,it,idx){
   var V=parse(l.ag),car=String(l.int||"").trim(),tr=String(l.troca||"").trim();
-  return{n:pn(l.nome),t:trat(l),s:saud(),q:qd(V,it.dt),h:hr(l.hr),carP:car?" ("+car+")":"",troca:tr,trocaP:tr?" ("+tr+")":"",fin:l.pag=="financiado",parc:String(l.parc||"").trim()}
+  return{n:pn(l.nome),t:trat(l),s:["",saud(),"Oi","Olá"][hs(l.id+"|"+l.nome+"|"+it.id+"|s")%4]||saud(),q:qd(V,it.dt),h:hr(l.hr),carP:car?" ("+car+")":"",troca:tr,trocaP:tr?" ("+tr+")":"",fin:l.pag=="financiado",parc:String(l.parc||"").trim()}
 }
-function variant(l,it,idx){var n=MSG[it.id].length,v=l.aq.v[it.id];if(v==null)v=(Math.abs(+l.id||0)%9973+idx)%n;return v%n}
+function variant(l,it,idx){var n=MSG[it.id].length,v=l.aq.v[it.id];if(v==null)v=(hs(l.id+"|"+l.nome+"|"+it.id)+idx)%n;return v%n}
 function textOf(l,it,idx){return MSG[it.id][variant(l,it,idx)](ctx(l,it,idx))}
 function waUrl(l,msg){var d=String(l.num||"").replace(/\D/g,"");if(!d)return"";if(d.length<=11)d="55"+d;return"https://wa.me/"+d+"?text="+encodeURIComponent(msg)}
 function copy(t,b){
