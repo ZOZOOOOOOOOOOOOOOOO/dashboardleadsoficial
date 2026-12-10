@@ -389,8 +389,15 @@ body.lk{overflow:hidden}
 
 /* ===== Ajustes: botão de mensagem e botões da janela de mensagens ===== */
 /* área de toque maior (44px) sem mudar o visual; toque simples responde na hora, sem esperar double-tap */
-.aqt{position:relative;min-width:44px;min-height:44px;margin:-14px -8px -14px -6px;padding:0;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.aqt{position:relative;display:inline-block;width:24px;height:24px;margin:0 0 0 6px;padding:0;vertical-align:middle;line-height:0;text-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+/* área de toque maior (invisível), sem mexer no layout */
+.aqt::before{content:"";position:absolute;inset:-10px}
+.aqt .ic{position:relative;top:50%;transform:translateY(-50%);vertical-align:baseline}
 .aqt *{pointer-events:none}
+/* bolinha sempre colada no canto do ícone */
+.aqt .aqdot{position:absolute;top:0;right:-2px;width:9px;height:9px;margin:0;border:1.5px solid var(--card,#1c1c1e);box-sizing:border-box;background:#e5322d}
+/* nome + ícone sempre na mesma linha */
+#tb td:first-child{white-space:nowrap}
 /* botões da janela não ficam azuis/selecionados ao tocar */
 #aqm button,#aqm a[data-a]{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #aqm button:focus:not(:focus-visible){outline:0}
