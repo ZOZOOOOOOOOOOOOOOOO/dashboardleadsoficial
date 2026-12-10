@@ -55,12 +55,12 @@ function waUrl(l,msg){var d=phone(l);return d?"https://wa.me/"+d+"?text="+encode
 function txt(l,s){
   var T=apptDate(l),nm=first(l.nome),hr=l.hr,w=T?dia(T):"",it=l.int?" · "+l.int:"",t,b,m;
   var conf="Olá, "+nm+"! Tudo bem? Passando para confirmar sua visita na Fenômenos Car "+w+" às "+hr+". Posso contar com você? Qualquer imprevisto é só me avisar!";
-  if(s=="eve"){t="📅 Visita amanhã às "+hr+" · "+l.nome;b="Confirme hoje com o cliente para não ter furo"+it;m=conf}
-  else if(s=="mor"){t="☀️ Visita hoje às "+hr+" · "+l.nome;b="Boa hora para reconfirmar a presença"+it;m=conf}
-  else if(s=="h2"){t="⏰ Faltam 2h · "+l.nome;b="Visita às "+hr+". Confirme que o cliente está vindo"+it;m=conf}
-  else if(s=="m30"){t="🚗 Faltam 30 min · "+l.nome;b="Visita às "+hr+". Deixe tudo pronto para receber"+it;m="Olá, "+nm+"! Tudo certo para a sua visita às "+hr+"? Estou te aguardando aqui na loja!"}
-  else if(s=="at"){t="🔔 É agora · "+l.nome;b="Chegou o horário da visita ("+hr+")"+it;m="Olá, "+nm+"! Já estou te aguardando aqui na loja. Está a caminho?"}
-  else{t="📋 A visita das "+hr+" já passou · "+l.nome;b="O cliente veio? Atualize o status ou remarque"+it;m="Olá, "+nm+"! Tudo bem? Sua visita estava marcada para "+w+" às "+hr+". Conseguiu vir? Se precisar remarcar, é só me avisar!"}
+  if(s=="eve"){t="Visita amanhã às "+hr+" · "+l.nome;b="Confirme hoje com o cliente para não ter furo"+it;m=conf}
+  else if(s=="mor"){t="Visita hoje às "+hr+" · "+l.nome;b="Boa hora para reconfirmar a presença"+it;m=conf}
+  else if(s=="h2"){t="Faltam 2h · "+l.nome;b="Visita às "+hr+". Confirme que o cliente está vindo"+it;m=conf}
+  else if(s=="m30"){t="Faltam 30 min · "+l.nome;b="Visita às "+hr+". Deixe tudo pronto para receber"+it;m="Olá, "+nm+"! Tudo certo para a sua visita às "+hr+"? Estou te aguardando aqui na loja!"}
+  else if(s=="at"){t="É agora · "+l.nome;b="Chegou o horário da visita ("+hr+")"+it;m="Olá, "+nm+"! Já estou te aguardando aqui na loja. Está a caminho?"}
+  else{t="A visita das "+hr+" já passou · "+l.nome;b="O cliente veio? Atualize o status ou remarque"+it;m="Olá, "+nm+"! Tudo bem? Sua visita estava marcada para "+w+" às "+hr+". Conseguiu vir? Se precisar remarcar, é só me avisar!"}
   return{t:t,b:b,m:m}
 }
 /* contagem regressiva */
@@ -80,7 +80,7 @@ function beep(){try{var C=window.AudioContext||window.webkitAudioContext;if(!C)r
 /* ---- notificação do sistema (celular / computador) ---- */
 function sys(l,x){
   if(!("Notification" in window)||Notification.permission!="granted")return;
-  var o={body:x.b,icon:"assets/icon-192.png",badge:"assets/favicon-64.png",tag:"lead-"+l.id,renotify:true,requireInteraction:true,vibrate:[200,100,200],data:{url:waUrl(l,x.m),id:l.id},actions:[{action:"wa",title:"💬 WhatsApp"}]};
+  var o={body:x.b,icon:"assets/icon-192.png",badge:"assets/favicon-64.png",tag:"lead-"+l.id,renotify:true,requireInteraction:true,vibrate:[200,100,200],data:{url:waUrl(l,x.m),id:l.id},actions:[{action:"wa",title:"WhatsApp"}]};
   function plain(){try{var p={};for(var k in o)if(k!="actions"&&k!="data")p[k]=o[k];var n=new Notification(x.t,p);n.onclick=function(){window.focus();n.close()}}catch(e){}}
   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
     navigator.serviceWorker.getRegistration().then(function(reg){if(reg)return reg.showNotification(x.t,o);plain()}).catch(plain)
@@ -103,12 +103,12 @@ function ra(force){
       "<div class='nc'><div class='nh'><span>LEADS</span><span>agora</span></div>"+
       "<b class='nt1'>"+esc(x.t)+"</b>"+
       "<div class='nb'>"+esc(x.b)+"</div>"+
-      "<div class='na'>"+(w?"<a data-a='ct' target='_blank' rel='noopener' href='"+w+"'>💬 WhatsApp</a>":"")+
-      (p?"<a data-a='ct' href='tel:+"+p+"'>📞 Ligar</a>":"")+
+      "<div class='na'>"+(w?"<a data-a='ct' target='_blank' rel='noopener' href='"+w+"'>"+ic("chat")+" WhatsApp</a>":"")+
+      (p?"<a data-a='ct' href='tel:+"+p+"'>"+ic("phone")+" Ligar</a>":"")+
       "<button type='button' data-a='sz'>Adiar "+CFG.adiarMin+" min</button>"+
       "<button type='button' data-a='ok'>Ok</button></div></div></div>"
   }).join("");
-  var q=A.length;document.title=(q?"🔔 ("+q+") ":"")+"Dashboard de Leads";
+  var q=A.length;document.title=(q?"("+q+") ":"")+"Dashboard de Leads";
 }
 
 function add(l,s){
@@ -161,17 +161,17 @@ ge("ntf").addEventListener("click",function(e){
 var bell=ge("bell"),ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
 function bellUi(){
   if(!bell)return;
-  if(!("Notification" in window)){bell.hidden=!ios;bell.textContent="🔔 Ativar lembretes";return}
+  if(!("Notification" in window)){bell.hidden=!ios;bell.innerHTML=""+ic("bell")+" Ativar lembretes";return}
   var p=Notification.permission;
   bell.hidden=p=="granted";
-  bell.textContent=p=="denied"?"🔕 Lembretes bloqueados":"🔔 Ativar lembretes"
+  bell.innerHTML=p=="denied"?""+ic("belloff")+" Lembretes bloqueados":""+ic("bell")+" Ativar lembretes"
 }
 if(bell)bell.addEventListener("click",function(){
-  if(!("Notification" in window)){alert("No iPhone, os avisos só funcionam com o app instalado: toque em Compartilhar (□↑) → “Adicionar à Tela de Início”, abra o app pelo ícone e toque em “Ativar lembretes”.");return}
-  if(Notification.permission=="denied"){alert("As notificações estão bloqueadas neste aparelho. Libere nas configurações do navegador/app (Notificações → Permitir) e recarregue a página.");return}
+  if(!("Notification" in window)){alert("No iPhone, os avisos só funcionam com o app instalado: toque em Compartilhar (ícone de quadrado com seta) e em “Adicionar à Tela de Início”, abra o app pelo ícone e toque em “Ativar lembretes”.");return}
+  if(Notification.permission=="denied"){alert("As notificações estão bloqueadas neste aparelho. Libere nas configurações do navegador/app (Notificações, Permitir) e recarregue a página.");return}
   Notification.requestPermission().then(function(p){
     bellUi();
-    if(p=="granted")sys({id:0,num:"",nome:""},{t:"✅ Lembretes ativados",b:"Você será avisado antes de cada visita agendada.",m:""})
+    if(p=="granted")sys({id:0,num:"",nome:""},{t:"Lembretes ativados",b:"Você será avisado antes de cada visita agendada.",m:""})
   })
 });
 bellUi();

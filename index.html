@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
 <div class='tabs'><button class='tb on'>Dashboard</button><button class='tb'>Follow-Up</button><button class='tb'>Relatório</button><button class='tb'>Resumo</button></div>
@@ -22,7 +22,7 @@
 <div class="w">
 <header>
 <div><h1>Dashboard de Leads</h1><div class="sub">Fenômenos Car · follow-up e agendamentos</div></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" id="bell" hidden>🔔 Ativar lembretes</button><button class="btn g" id="syn" hidden title="Sincronizar agora">☁ Sincronizando…</button><button class="btn g" id="out" hidden>Sair</button><button class="btn g" id="inst" hidden>⤓ Instalar app</button><button class="btn" id="go">+ Adicionar lead</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn g" id="bell" hidden><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M10.268 21a2 2 0 0 0 3.464 0'/><path d='M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326'/></svg> Ativar lembretes</button><button class="btn g" id="syn" hidden title="Sincronizar agora"><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z'/></svg> Sincronizando…</button><button class="btn g" id="out" hidden>Sair</button><button class="btn g" id="inst" hidden>⤓ Instalar app</button><button class="btn" id="go">+ Adicionar lead</button></div>
 </header>
 
 <div class="stats">
@@ -65,12 +65,12 @@
 <header><div><h1>Follow-Up</h1><div class='sub'>Funil de 3 ligações · deslize para voltar ao dashboard</div></div></header>
 <div class='map'>
 <label class='nmw'>Nome do cliente (troca nas mensagens)<input id='nm' placeholder='Digite o nome do cliente'></label>
-<div class='root'>📞 Lead entrou em contato</div>
+<div class='root'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z'/></svg> Lead entrou em contato</div>
 <div class='arw'>▼</div>
 <div class='stg' style='--w:100%;--c:var(--no)'><div class='fnc'><div class='fn'><b>1ª LIGAÇÃO</b><span>Primeiro contato</span></div></div><div class='br'>
-<div class='nd'>🎥 Mandar vídeo da loja</div>
-<div class='nd'>📸 Mandar fotos da loja</div>
-<div class='nd'>💬 <b>Mensagem</b><div class='tx'>🚗 Novidades no Estoque e Condições Especiais!
+<div class='nd'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5'/><rect x='2' y='6' width='14' height='12' rx='2'/></svg> Mandar vídeo da loja</div>
+<div class='nd'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z'/><circle cx='12' cy='13' r='3'/></svg> Mandar fotos da loja</div>
+<div class='nd'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z'/><path d='m21.854 2.147-10.94 10.939'/></svg> <b>Mensagem</b><div class='tx'>Novidades no Estoque e Condições Especiais!
 
 Passando para avisar que estamos com muitas novidades no estoque e condições diferenciadas para este mês de dezembro.
 
@@ -80,23 +80,23 @@ Deus abençoe! Estou à disposição</div><button class='cp'>Copiar</button></di
 </div></div>
 <div class='arw'>▼ sem resposta</div>
 <div class='stg' style='--w:84%;--c:var(--ag)'><div class='fnc'><div class='fn'><b>2ª LIGAÇÃO</b><span>Segundo contato</span></div></div><div class='br'>
-<div class='nd'>🎙️ Mandar áudio dizendo que fico à disposição</div>
+<div class='nd'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z'/><path d='M19 10v2a7 7 0 0 1-14 0v-2'/><line x1='12' x2='12' y1='19' y2='22'/></svg> Mandar áudio dizendo que fico à disposição</div>
 </div></div>
 <div class='arw'>▼ sem resposta</div>
 <div class='stg' style='--w:68%;--c:#8b5cf6'><div class='fnc'><div class='fn'><b>3ª LIGAÇÃO</b><span>Último contato</span></div></div><div class='br'>
-<div class='nd'>💬 <b>Mensagem de encerramento</b><div class='tx'>Olá, <span class='nme'>[nome]</span>!
+<div class='nd'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z'/><path d='m21.854 2.147-10.94 10.939'/></svg> <b>Mensagem de encerramento</b><div class='tx'>Olá, <span class='nme'>[nome]</span>!
 Tentei contato com você por 3 vezes. Acredito que talvez não esteja em um momento de compra agora, mas é muito bom ter você em nossa base.
 Se precisar de qualquer coisa, salve meu contato! Estou aqui à disposição para te atender.</div><button class='cp'>Copiar</button></div>
 </div></div>
 <div class='arw'>▼</div>
-<div class='out'><div class='nd ok'>✅ Respondeu → agendar visita na loja</div><div class='nd'>📁 Sem resposta → manter na base</div></div>
+<div class='out'><div class='nd ok'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M20 6 9 17l-5-5'/></svg> Respondeu <svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12h14'/><path d='m12 5 7 7-7 7'/></svg> agendar visita na loja</div><div class='nd'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z'/></svg> Sem resposta <svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 12h14'/><path d='m12 5 7 7-7 7'/></svg> manter na base</div></div>
 </div>
 </div>
 </section>
 <section class='sl'>
 <div class='w'>
 <header><div><h1>Relatório de visitas</h1><div class='sub'>Clientes que vieram na loja · salvo automaticamente · deslize para voltar</div></div></header>
-<div class='rpn'><button type='button' id='rpv' aria-label='Mês anterior'>‹</button><button type='button' class='mb' id='rmo' aria-haspopup='dialog' aria-label='Escolher mês'></button><button type='button' id='rnx' aria-label='Próximo mês'>›</button></div>
+<div class='rpn'><button type='button' id='rpv' aria-label='Mês anterior'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='m15 18-6-6 6-6'/></svg></button><button type='button' class='mb' id='rmo' aria-haspopup='dialog' aria-label='Escolher mês'></button><button type='button' id='rnx' aria-label='Próximo mês'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='m9 18 6-6-6-6'/></svg></button></div>
 <div class='stats' id='rst'></div>
 <div class='card'><h2>Visitas por dia</h2><div class='bars' id='rbr'></div></div>
 <div class='card'><h2>Detalhe das visitas</h2><div id='rls'></div></div>
@@ -105,7 +105,7 @@ Se precisar de qualquer coisa, salve meu contato! Estou aqui à disposição par
 <section class='sl'>
 <div class='w'>
 <header><div><h1>Resumo do mês</h1><div class='sub'>Seu mês em formato de story · toque no cartão para assistir</div></div></header>
-<div class='rpn'><button type='button' id='qpv' aria-label='Mês anterior'>‹</button><b id='qmo'></b><button type='button' id='qnx' aria-label='Próximo mês'>›</button></div>
+<div class='rpn'><button type='button' id='qpv' aria-label='Mês anterior'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='m15 18-6-6 6-6'/></svg></button><b id='qmo'></b><button type='button' id='qnx' aria-label='Próximo mês'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='m9 18 6-6-6-6'/></svg></button></div>
 <button type='button' class='qcard' id='qgo'></button>
 </div>
 </section>
@@ -113,9 +113,9 @@ Se precisar de qualquer coisa, salve meu contato! Estou aqui à disposição par
 <div class='md' id='md' hidden><div class='mc'><h2>Editar lead</h2><div id='efw'></div></div></div>
 <div id='sm' hidden></div>
 <div id='ntf' aria-live='polite'></div>
-<div id='vis' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Dia da visita'><h3>Dia da visita</h3><div class='ss' id='vn'></div><div class='cm'><button type='button' id='vp'>‹</button><b id='vt'></b><button type='button' id='vnx'>›</button></div><div class='cg' id='vg'></div><div class='ac2'><button type='button' class='btn g' id='vx'>Cancelar</button><button type='button' class='btn' id='vo'></button></div></div></div>
+<div id='vis' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Dia da visita'><h3>Dia da visita</h3><div class='ss' id='vn'></div><div class='cm'><button type='button' id='vp'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='m15 18-6-6 6-6'/></svg></button><b id='vt'></b><button type='button' id='vnx'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='m9 18 6-6-6-6'/></svg></button></div><div class='cg' id='vg'></div><div class='ac2'><button type='button' class='btn g' id='vx'>Cancelar</button><button type='button' class='btn' id='vo'></button></div></div></div>
 <div id='cons' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Escolher consultor'><h3>Com qual consultor?</h3><div class='ss' id='cn'></div><div class='cl' id='cl'></div><div class='ac2'><button type='button' class='btn g' id='co1'>Cancelar</button><button type='button' class='btn' id='co2'></button></div></div></div>
-<div id='res' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Resultado do lead'><h3>Resultado</h3><div class='ss' id='rn'></div><div class='cl' id='rl2'><button type='button' data-r='vendido'>✓ Vendido</button><button type='button' data-r='perdido'>Perdido</button></div><div id='rv' hidden><div class='ss'>Vendido por qual vendedor?</div><div class='cl' id='rvl'></div></div><div class='ac2'><button type='button' class='btn g' id='re1'>Cancelar</button><button type='button' class='btn' id='re2'></button></div><button type='button' class='agt' id='re3' hidden>Remover resultado</button></div></div>
+<div id='res' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Resultado do lead'><h3>Resultado</h3><div class='ss' id='rn'></div><div class='cl' id='rl2'><button type='button' data-r='vendido'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M20 6 9 17l-5-5'/></svg> Vendido</button><button type='button' data-r='perdido'>Perdido</button></div><div id='rv' hidden><div class='ss'>Vendido por qual vendedor?</div><div class='cl' id='rvl'></div></div><div class='ac2'><button type='button' class='btn g' id='re1'>Cancelar</button><button type='button' class='btn' id='re2'></button></div><button type='button' class='agt' id='re3' hidden>Remover resultado</button></div></div>
 <div id='lg' hidden>
 <div class='lgw'>
 <div class='lgbrand'><img src='assets/icon-192.png' alt='' width='64' height='64'><h1>Dashboard de Leads</h1><p>Fenômenos Car · follow-up e agendamentos</p></div>
@@ -133,19 +133,20 @@ Se precisar de qualquer coisa, salve meu contato! Estou aqui à disposição par
 <div class='lgsw' id='lgsw'>Ainda não tem conta? <button type='button' id='lgto'>Criar conta</button></div>
 </form>
 </div>
-<div class='lgft'>🔒 Seus dados ficam protegidos na nuvem</div>
+<div class='lgft'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><rect width='18' height='11' x='3' y='11' rx='2' ry='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg> Seus dados ficam protegidos na nuvem</div>
 </div>
 </div>
 <div id='aqm' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Mensagens de aquecimento'><h3>Mensagens de aquecimento</h3><div class='ss' id='aqn'></div><div id='aql'></div><div class='ss aqnote'>Textos prontos, escritos à mão. O nome do cliente entra sozinho. Revise antes de enviar.</div><div class='ac2'><button type='button' class='btn g' id='aqx'>Fechar</button></div></div></div>
-<div id='mpk' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Escolher mês'><h3>Escolher mês</h3><div class='ss'>Toque no mês que quer ver no relatório</div><div class='cm'><button type='button' id='mpp' aria-label='Ano anterior'>‹</button><b id='mpy'></b><button type='button' id='mpn' aria-label='Próximo ano'>›</button></div><div class='mg' id='mpg'></div><div class='ac2'><button type='button' class='btn g' id='mpx'>Cancelar</button><button type='button' class='btn' id='mph'>Mês atual</button></div></div></div>
-<div id='sch' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Agendar visita'><h3>Agendar visita</h3><div class='ss' id='sn'></div><div class='cm'><button type='button' id='cp1' aria-label='Mês anterior'>‹</button><b id='mt'></b><button type='button' id='cn1' aria-label='Próximo mês'>›</button></div><div class='cg' id='cg'></div><div class='tw2'><div class='wh' id='wh1' tabindex='0' role='listbox' aria-label='Hora'></div><div class='col'>:</div><div class='wh' id='wh2' tabindex='0' role='listbox' aria-label='Minutos'></div></div><div class='ac2'><button type='button' class='btn g' id='sx'>Cancelar</button><button type='button' class='btn' id='so'></button></div></div></div>
+<div id='mpk' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Escolher mês'><h3>Escolher mês</h3><div class='ss'>Toque no mês que quer ver no relatório</div><div class='cm'><button type='button' id='mpp' aria-label='Ano anterior'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='m15 18-6-6 6-6'/></svg></button><b id='mpy'></b><button type='button' id='mpn' aria-label='Próximo ano'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='m9 18 6-6-6-6'/></svg></button></div><div class='mg' id='mpg'></div><div class='ac2'><button type='button' class='btn g' id='mpx'>Cancelar</button><button type='button' class='btn' id='mph'>Mês atual</button></div></div></div>
+<div id='sch' hidden><div class='sh' role='dialog' aria-modal='true' aria-label='Agendar visita'><h3>Agendar visita</h3><div class='ss' id='sn'></div><div class='cm'><button type='button' id='cp1' aria-label='Mês anterior'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='m15 18-6-6 6-6'/></svg></button><b id='mt'></b><button type='button' id='cn1' aria-label='Próximo mês'><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='m9 18 6-6-6-6'/></svg></button></div><div class='cg' id='cg'></div><div class='tw2'><div class='wh' id='wh1' tabindex='0' role='listbox' aria-label='Hora'></div><div class='col'>:</div><div class='wh' id='wh2' tabindex='0' role='listbox' aria-label='Minutos'></div></div><div class='ac2'><button type='button' class='btn g' id='sx'>Cancelar</button><button type='button' class='btn' id='so'></button></div></div></div>
 
 <div id='sty' hidden role='dialog' aria-modal='true' aria-label='Resumo do mês'><div class='sy-bl b1'></div><div class='sy-bl b2'></div><div class='sy-pb' id='sty-pb'></div><button type='button' class='sy-x' id='sty-x' aria-label='Fechar resumo'>✕</button><div class='sy-sl' id='sty-sl' aria-live='polite'></div></div>
-<script src="js/aquecimento.js?v=4"></script>
-<script src="js/app.js?v=7"></script>
+<script src="js/icones.js?v=4"></script>
+<script src="js/aquecimento.js?v=5"></script>
+<script src="js/app.js?v=9"></script>
 <script src="js/supabase.js?v=3"></script>
-<script src="js/sync.js?v=4"></script>
-<script src="js/lembretes.js?v=4"></script>
+<script src="js/sync.js?v=5"></script>
+<script src="js/lembretes.js?v=5"></script>
 <script src="js/resumo.js?v=1"></script>
 </body>
 </html>

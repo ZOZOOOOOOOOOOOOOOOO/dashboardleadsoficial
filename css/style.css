@@ -378,3 +378,10 @@ body.lk{overflow:hidden}
 .aqt .aqdot{position:absolute;top:-2px;right:-3px;width:9px;height:9px;margin:0}
 .aqtop{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 13px}
 .aqtop b{display:block;font-size:14px}.aqtop small{color:var(--mu);font-size:12px}
+
+/* ===== Ícones ===== */
+.ic{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.22em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.nd>.ic,.root>.ic{width:21px;height:21px;vertical-align:middle;margin-right:9px}
+.aqt .ic{width:20px;height:20px}
+.agt>.ic{width:16px;height:16px;margin-right:2px}
+.agt>.ic{width:18px;height:18px;color:var(--tx)}

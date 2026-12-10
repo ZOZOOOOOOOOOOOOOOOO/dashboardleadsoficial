@@ -108,7 +108,7 @@ function variant(l,it,idx){var n=MSG[it.id].length,v=l.aq.v[it.id];if(v==null)v=
 function textOf(l,it,idx){return MSG[it.id][variant(l,it,idx)](ctx(l,it,idx))}
 function waUrl(l,msg){var d=String(l.num||"").replace(/\D/g,"");if(!d)return"";if(d.length<=11)d="55"+d;return"https://wa.me/"+d+"?text="+encodeURIComponent(msg)}
 function copy(t,b){
-  var ok=function(){var o=b.textContent;b.textContent="Copiado ✓";setTimeout(function(){b.textContent=o},1500)};
+  var ok=function(){var o=b.innerHTML;b.innerHTML="Copiado "+ic("check")+"";setTimeout(function(){b.innerHTML=o},1500)};
   try{navigator.clipboard.writeText(t).then(ok,function(){fb()});return}catch(e){}
   function fb(){try{var a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();ok()}catch(e){}}
   fb()
@@ -132,7 +132,7 @@ window.aqBtn=function(l){
   if(!active(l))return"";
   var its=items(l),td=today(),n=its.length,s=0,due=false;
   its.forEach(function(it){if(sent(l,it.id))s++;else if(diff(it.dt,td)==0)due=true});
-  return"<button class='aqt' data-aq='"+l.id+"' title='Mensagens de aquecimento ("+s+"/"+n+")' aria-label='Mensagens de aquecimento'>💬"+(due?"<i class='aqdot'></i>":"")+"</button>"
+  return"<button class='aqt' data-aq='"+l.id+"' title='Mensagens de aquecimento ("+s+"/"+n+")' aria-label='Mensagens de aquecimento'>"+ic("chat")+""+(due?"<i class='aqdot'></i>":"")+"</button>"
 };
 
 /* ================= JANELA COM A SEQUÊNCIA ================= */
@@ -145,8 +145,8 @@ function mRender(){
   var h="";
   if(cur>-1){
     var it=its[cur],ok=sent(l,it.id),t=textOf(l,it,cur),w=waUrl(l,t);
-    h="<div class='aqi hj"+(ok?" ok":"")+"'><div class='aqtop'><span><b>"+stageLabel(it.id)+"</b><small>Hoje · mensagem "+(cur+1)+" de "+its.length+"</small></span>"+(ok?"<span class='aqs'>✓ Enviada</span>":"")+"</div>"+
-      "<div class='aqt2'>"+esc(t)+"</div><div class='aqb'><button type='button' data-a='cp'>Copiar</button>"+(w?"<a data-a='wa' target='_blank' rel='noopener' href='"+w+"'>WhatsApp</a>":"")+(MSG[it.id].length>1?"<button type='button' data-a='alt'>↻ Outra versão</button>":"")+"<button type='button' data-a='ok'"+(ok?"":" class='pri'")+">"+(ok?"Desfazer":"✓ Enviei")+"</button></div></div>";
+    h="<div class='aqi hj"+(ok?" ok":"")+"'><div class='aqtop'><span><b>"+stageLabel(it.id)+"</b><small>Hoje · mensagem "+(cur+1)+" de "+its.length+"</small></span>"+(ok?"<span class='aqs'>"+ic("check")+" Enviada</span>":"")+"</div>"+
+      "<div class='aqt2'>"+esc(t)+"</div><div class='aqb'><button type='button' data-a='cp'>"+ic("copy")+" Copiar</button>"+(w?"<a data-a='wa' target='_blank' rel='noopener' href='"+w+"'>WhatsApp</a>":"")+(MSG[it.id].length>1?"<button type='button' data-a='alt'>"+ic("sync")+" Outra versão</button>":"")+"<button type='button' data-a='ok'"+(ok?"":" class='pri'")+">"+(ok?"Desfazer":""+ic("check")+" Enviei")+"</button></div></div>";
     h=h.replace("<div class='aqi hj","<div data-i='"+it.id+"' class='aqi hj")
   }else{
     h="<div class='aqi'><div class='aqn' style='margin:12px 13px'>Hoje não tem mensagem para este cliente."+(nx>-1?" Próxima: <b>"+stageLabel(its[nx].id)+"</b>, "+fmtAg(isoD(its[nx].dt))+".":"")+"</div></div>"

@@ -10,7 +10,7 @@ $("lge").setAttribute("autocomplete","username");
 
 function cmp(l){var c={};for(var k in l)if(k!="ua")c[k]=l[k];return JSON.stringify(c)}
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(leads));localStorage.setItem(SK,JSON.stringify(synced))}catch(e){}}
-function setSt(s){var b=$("syn");b.classList.toggle("err",s=="off");b.textContent=s=="ok"?"☁ Sincronizado":s=="off"?"⚠ Sem conexão · tocar p/ tentar":"↻ Sincronizando…"}
+function setSt(s){var b=$("syn");b.classList.toggle("err",s=="off");b.innerHTML=s=="ok"?""+ic("cloud")+" Sincronizado":s=="off"?""+ic("alert")+" Sem conexão · tocar p/ tentar":""+ic("sync")+" Sincronizando…"}
 
 async function push(){
   var now=Date.now(),up=[],ids={};
