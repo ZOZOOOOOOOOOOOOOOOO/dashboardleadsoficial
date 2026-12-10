@@ -154,7 +154,17 @@ ge("ntf").addEventListener("click",function(e){
   var b=e.target.closest("[data-a]"),n=e.target.closest(".nt");if(!b||!n)return;
   var a=b.dataset.a,id=n.dataset.l,s=n.dataset.s;
   if(a=="sz"){var r=R[id];if(r){r.z=(r.z||[]).concat([{s:s,a:Date.now()+CFG.adiarMin*60000}])}}
-  if(a=="ok"||a=="sz"||a=="ct"){A=A.filter(function(x){return String(x.l)!=String(id)});sv();setTimeout(function(){ra(true)},a=="ct"?400:0)}
+  if(a=="ok"||a=="sz"||a=="ct"){
+    if(n.classList.contains("out"))return;  /* já está saindo */
+    var done=function(){A=A.filter(function(x){return String(x.l)!=String(id)});sv();ra(true)};
+    /* animação: o cartão sobe e some, e os de baixo sobem junto */
+    var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+    if(reduce){setTimeout(done,a=="ct"?400:0);return}
+    n.style.maxHeight=n.offsetHeight+"px";
+    void n.offsetHeight;  /* força o navegador a registrar a altura antes da transição */
+    n.classList.add("out");
+    setTimeout(done,a=="ct"?450:420)
+  }
 });
 
 /* ---- permissão de notificação ---- */
