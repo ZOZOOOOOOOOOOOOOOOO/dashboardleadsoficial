@@ -43,7 +43,7 @@ document.getElementById("tb").addEventListener("change",function(e){
   leads.forEach(function(l){if(l.id==id)l.st=e.target.value});save();render();
 });
 document.getElementById("tb").addEventListener("click",function(e){
-  var t=e.target;if(t.dataset.aq){window.aqOpen(t.dataset.aq);return}
+  var t=e.target;var ab=t.closest&&t.closest("[data-aq]");if(ab){window.aqOpen(ab.dataset.aq);return}
   if(t.dataset.edit){openEdit(t.dataset.edit);return}
   if(t.dataset.res){var lr=leads.filter(function(l){return l.id==t.dataset.res})[0];if(!lr)return;openRes(lr.nome,lr.res,lr.vend,function(r,v){leads.forEach(function(l){if(l.id==lr.id){l.res=r;l.vend=v;l.dv=r=="vendido"?(l.dv||iso(new Date().getFullYear(),new Date().getMonth(),new Date().getDate())):""}});save();render()});return}
   if(t.dataset.vis){var lv=leads.filter(function(l){return l.id==t.dataset.vis})[0];if(!lv)return;visVend(lv.nome,lv.vd,lv.vv,function(d,w){leads.forEach(function(l){if(l.id==lv.id){l.vd=d;l.vv=w}});save();render()});return}

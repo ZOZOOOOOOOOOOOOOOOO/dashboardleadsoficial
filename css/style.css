@@ -386,3 +386,12 @@ body.lk{overflow:hidden}
 .agt>.ic{width:16px;height:16px;margin-right:2px}
 .agt>.ic{width:18px;height:18px;color:var(--tx)}
 .aqt .ic{width:16px;height:16px}
+
+/* ===== Ajustes: botão de mensagem e botões da janela de mensagens ===== */
+/* área de toque maior (44px) sem mudar o visual; toque simples responde na hora, sem esperar double-tap */
+.aqt{position:relative;min-width:44px;min-height:44px;margin:-14px -8px -14px -6px;padding:0;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.aqt *{pointer-events:none}
+/* botões da janela não ficam azuis/selecionados ao tocar */
+#aqm button,#aqm a[data-a]{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#aqm button:focus:not(:focus-visible){outline:0}
+#aqm .btn.g:active{background:var(--sel)}
