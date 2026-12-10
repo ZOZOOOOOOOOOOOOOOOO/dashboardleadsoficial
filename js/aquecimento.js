@@ -64,17 +64,16 @@ d1:[
  function(c){return"Oi, "+c.n+"! Tudo pronto pra te receber amanhã"+c.h+". Me confirma que consegue vir, "+c.t+"?"}
 ],
 d0:[
- function(c){return c.s+", "+c.n+"! Hoje é o dia, "+c.t+"! Te espero"+c.h+" aqui na Fenômenos Car. Me dá um toque quando chegar."},
+ function(c){return c.s+", "+c.n+"! Hoje é o dia, "+c.t+"! Te espero"+c.h+" aqui na Fenômenos Car. Quando chegar, é só me avisar."},
  function(c){return c.s+", "+c.n+"! Tudo certo pra hoje"+c.h+", "+c.t+"? Estou te esperando aqui na loja."}
 ]
 };
-/* tratamento carinhoso: escolhe pelo nome (masculino/feminino) e varia de uma mensagem para outra */
+/* tratamento gentil: "meu amigo" ou "minha amiga", conforme o nome */
 var FEM_EXTRA=["beatriz","ingrid","raquel","isabel","carmen","ester","lais","luz","rute","thais","dulce","miriam","cecilia","liz","iris","sol"];
 var MASC_A=["luca","joshua","noa"];
 function fem(nome){var w=String(nome||"").trim().split(/\s+/)[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
   if(FEM_EXTRA.indexOf(w)>-1)return true;if(MASC_A.indexOf(w)>-1)return false;return /a$/.test(w)}
-var TRAT_M=["meu amigo","amigo","meu querido","parceiro","meu caro"],TRAT_F=["minha amiga","amiga","minha querida","querida"];
-function trat(l,idx){var L=fem(l.nome)?TRAT_F:TRAT_M,k=((Math.abs(+l.id||0)%9973)+idx*3+(l.aq&&l.aq.v&&l.aq.v[""]||0))%L.length;return L[k]}
+function trat(l){return fem(l.nome)?"minha amiga":"meu amigo"}
 function stageLabel(id){
   if(id=="c")return"Confirmação do agendamento";
   if(id=="d0")return"Dia da visita";
@@ -103,7 +102,7 @@ function items(l){
 function sent(l,id){return l.aq.d.indexOf(id)>-1}
 function ctx(l,it,idx){
   var V=parse(l.ag),car=String(l.int||"").trim(),tr=String(l.troca||"").trim();
-  return{n:pn(l.nome),t:trat(l,(idx||0)+(l.aq.v[it.id]||0)),s:saud(),q:qd(V,it.dt),h:hr(l.hr),carP:car?" ("+car+")":"",troca:tr,trocaP:tr?" ("+tr+")":"",fin:l.pag=="financiado",parc:String(l.parc||"").trim()}
+  return{n:pn(l.nome),t:trat(l),s:saud(),q:qd(V,it.dt),h:hr(l.hr),carP:car?" ("+car+")":"",troca:tr,trocaP:tr?" ("+tr+")":"",fin:l.pag=="financiado",parc:String(l.parc||"").trim()}
 }
 function variant(l,it,idx){var n=MSG[it.id].length,v=l.aq.v[it.id];if(v==null)v=(Math.abs(+l.id||0)%9973+idx)%n;return v%n}
 function textOf(l,it,idx){return MSG[it.id][variant(l,it,idx)](ctx(l,it,idx))}
@@ -116,6 +115,16 @@ function copy(t,b){
 }
 function mark(l,id){var a=l.aq.d,i=a.indexOf(id);if(i>-1)a.splice(i,1);else a.push(id);save();render();mRefresh()}
 function alt(l,id){var its=items(l),idx=0,it;its.forEach(function(x,i){if(x.id==id){it=x;idx=i}});if(!it)return;l.aq.v[id]=(variant(l,it,idx)+1)%MSG[id].length;save();render();mRefresh()}
+
+/* cliques nos botões da mensagem */
+function act(e,getLead){
+  var b=e.target.closest("[data-a]"),box=e.target.closest("[data-i]"),l=getLead();
+  if(!b||!box||!l||!l.aq)return;
+  var a=b.dataset.a,id=box.dataset.i;
+  if(a=="cp")copy(box.querySelector(".aqt2").textContent,b);
+  else if(a=="alt")alt(l,id);
+  else if(a=="ok")mark(l,id);
+}
 
 /* ================= BOTÃO NA TABELA ================= */
 window.aqBtn=function(l){
