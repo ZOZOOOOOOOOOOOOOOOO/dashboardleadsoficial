@@ -6,7 +6,7 @@ function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&
 var names={todos:"Todos os leads",agendado:"Leads agendados",veio:"Leads que vieram na loja",vendido:"Leads vendidos"};
 var cols={em_contato:"#3b6fe0",consultor:"#8b5cf6",agendado:"#e8a200",veio:"#12a150",nao_veio:"#e5372b",vendido:"#0d9488",perdido:"#8e8e93"};
 var lbl={em_contato:"Em contato",consultor:"Com consultor",agendado:"Agendado",veio:"Veio na loja",nao_veio:"Não veio",vendido:"Vendido",perdido:"Perdido"};
-function pagTxt(l){if(l.pag!="financiado")return l.pag=="avista"?"À vista":"—";var s="Financiado<br><small style='color:var(--mu)'>"+(l.ent=="zero"?"100% financiamento":"Com entrada"+(l.val?" R$ "+esc(l.val):""));if(l.parc)s+=" · parcela R$ "+esc(l.parc);return s+"</small>"}
+function pagTxt(l){if(l.pag!="financiado")return l.pag=="avista"?"À vista":"—";var tr=String(l.troca||"").trim(),s="Financiado<br><small style='color:var(--mu)'>"+(tr?"Carro na troca":(l.ent=="zero"?"100% financiamento":"Com entrada"+(l.val?" R$ "+esc(l.val):"")));if(l.parc)s+=" · parcela R$ "+esc(l.parc);return s+"</small>"}
 function resBtn(l){
   if(l.res=="vendido")return "<button class='pill' data-res='"+l.id+"' style='background:"+cols.vendido+"'>"+ic("check")+" Vendido"+(l.vend?" · "+esc(l.vend):"")+" "+ic("down")+"</button>";
   if(l.res=="perdido")return "<button class='pill' data-res='"+l.id+"' style='background:"+cols.perdido+"'>Perdido "+ic("down")+"</button>";
@@ -67,9 +67,13 @@ pg.addEventListener("scroll",function(){var i=Math.round(pg.scrollLeft/pg.client
 document.getElementById("nm").addEventListener("input",function(e){document.querySelectorAll(".nme").forEach(function(s){s.textContent=e.target.value||"[nome]"})});
 document.querySelectorAll(".cp").forEach(function(b){b.addEventListener("click",function(){var t=b.parentNode.querySelector(".tx").textContent;try{navigator.clipboard.writeText(t)}catch(e){}b.innerHTML="Copiado "+ic("check")+"";setTimeout(function(){b.textContent="Copiar"},1500)})});
 var pag=document.getElementById("pag");
-function tg(){var f=pag.value=="financiado",c=f&&document.querySelector("[name=ent]").value=="com";document.querySelectorAll(".fin").forEach(function(l){l.style.display=f?"":"none"});document.querySelectorAll(".fin2").forEach(function(l){l.style.display=c?"":"none"})}
+function tg(){var fm=document.getElementById("f"),f=pag.value=="financiado",t=!!fm.elements.troca.value.trim(),c=f&&!t&&fm.elements.ent.value=="com";
+  document.querySelectorAll(".fin").forEach(function(l){l.style.display=f?"":"none"});
+  fm.querySelectorAll(".fin.fent").forEach(function(l){l.style.display=f&&!t?"":"none"});
+  document.querySelectorAll(".fin2").forEach(function(l){l.style.display=c?"":"none"})}
 pag.addEventListener("change",tg);
 document.querySelector("[name=ent]").addEventListener("change",tg);
+document.querySelector("#f [name=troca]").addEventListener("input",tg);
 document.getElementById("f").addEventListener("reset",function(){setTimeout(tg,0)});
 function colorSt(s){var b=s._btn;if(b){b.style.background=cols[s.value]||"";b.firstChild.textContent=lbl[s.value]||""}}
 function styleSt(s){
@@ -80,8 +84,9 @@ function styleSt(s){
   b.addEventListener("click",function(e){e.stopPropagation();if(!sm.hidden&&smb===b){sm.hidden=true;return}
     openSm(b,s.value,function(v){pickSt(s,v)})});
   colorSt(s)}
-function tgf(fm){var f=fm.elements.pag.value=="financiado",c=f&&fm.elements.ent.value=="com";
+function tgf(fm){var f=fm.elements.pag.value=="financiado",t=!!fm.elements.troca.value.trim(),c=f&&!t&&fm.elements.ent.value=="com";
   fm.querySelectorAll(".fin").forEach(function(l){l.style.display=f?"":"none"});
+  fm.querySelectorAll(".fin.fent").forEach(function(l){l.style.display=f&&!t?"":"none"});
   fm.querySelectorAll(".fin2").forEach(function(l){l.style.display=c?"":"none"})}
 function noAc(r){r.querySelectorAll("input").forEach(function(i){i.setAttribute("autocomplete","off")})}
 noAc(document);
@@ -109,6 +114,7 @@ function openEdit(id){
   efw.innerHTML="";efw.appendChild(ef);
   styleSt(ef.elements.st);updAg(ef);tgf(ef);noAc(ef);
   ef.addEventListener("change",function(e){if(e.target.name=="st")colorSt(e.target);tgf(ef)});
+  ef.addEventListener("input",function(e){if(e.target.name=="troca")tgf(ef)});
   ef.addEventListener("click",function(e){if(e.target.dataset.x)closeEdit();if(e.target.classList.contains("agc"))editAg(ef);if(e.target.classList.contains("cch"))editCo(ef);if(e.target.classList.contains("vch"))editVd(ef)});
   ef.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(ef);
     leads.forEach(function(x){if(x.id==eid)KS.forEach(function(k){x[k]=d.get(k)})});save();closeEdit();render()});
