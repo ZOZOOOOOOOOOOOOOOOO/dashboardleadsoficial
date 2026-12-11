@@ -73,7 +73,7 @@ var pag=document.getElementById("pag");
 function tg(){tgf(document.getElementById("f"))}
 pag.addEventListener("change",tg);
 document.querySelector("[name=ent]").addEventListener("change",tg);
-document.querySelector("#f [name=troca]").addEventListener("input",tg);
+document.querySelector("#f [name=tt]").addEventListener("change",tg);
 document.getElementById("f").addEventListener("reset",function(){setTimeout(tg,0)});
 function colorSt(s){var b=s._btn;if(b){b.style.background=cols[s.value]||"";b.firstChild.textContent=lbl[s.value]||""}}
 function styleSt(s){
@@ -84,7 +84,9 @@ function styleSt(s){
   b.addEventListener("click",function(e){e.stopPropagation();if(!sm.hidden&&smb===b){sm.hidden=true;return}
     openSm(b,s.value,function(v){pickSt(s,v)})});
   colorSt(s)}
-function tgf(fm){var e=fm.elements,f=e.pag.value=="financiado",t=!!e.troca.value.trim(),c=f&&!t&&e.ent.value=="com";
+function tgf(fm){var e=fm.elements,t=e.tt.value=="sim",f=e.pag.value=="financiado",c=f&&!t&&e.ent.value=="com";
+  if(!t)e.troca.value="";e.troca.required=t;
+  fm.querySelectorAll(".trc").forEach(function(l){l.style.display=t?"":"none"});
   var lb=fm.querySelector(".lblpag");if(lb)lb.textContent=t?"Diferença":"Pagamento";
   if(e.pag.options[1])e.pag.options[1].textContent=t?"Financiamento":"Financiado";
   fm.querySelectorAll(".fin").forEach(function(l){l.style.display=f?"":"none"});
@@ -114,9 +116,9 @@ function openEdit(id){
   ef.querySelector(".full").innerHTML="<button type='button' class='btn g' data-x='1'>Cancelar</button><button class='btn'>Salvar alterações</button>";
   KS.forEach(function(k){if(l[k]!=null&&ef.elements[k])ef.elements[k].value=l[k]});
   efw.innerHTML="";efw.appendChild(ef);
+  ef.elements.tt.value=String(l.troca||"").trim()?"sim":"nao";
   styleSt(ef.elements.st);updAg(ef);tgf(ef);noAc(ef);
   ef.addEventListener("change",function(e){if(e.target.name=="st")colorSt(e.target);tgf(ef)});
-  ef.addEventListener("input",function(e){if(e.target.name=="troca")tgf(ef)});
   ef.addEventListener("click",function(e){if(e.target.dataset.x)closeEdit();if(e.target.classList.contains("agc"))editAg(ef);if(e.target.classList.contains("cch"))editCo(ef);if(e.target.classList.contains("vch"))editVd(ef)});
   ef.addEventListener("submit",function(e){e.preventDefault();var d=new FormData(ef);
     leads.forEach(function(x){if(x.id==eid)KS.forEach(function(k){x[k]=d.get(k)})});save();closeEdit();render()});

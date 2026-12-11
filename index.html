@@ -39,7 +39,8 @@
 <label>Número (WhatsApp)<input name="num" required inputmode="tel" placeholder="(15) 99999-9999"></label>
 <label>Cidade<input name="cid" required placeholder="Sorocaba"></label>
 <label>Carro de interesse<input name="int" required placeholder="Ex.: Onix 2022"></label>
-<label>Carro para troca<input name="troca" placeholder="Ex.: Gol 2015 (opcional)"></label>
+<label>Tem carro para troca?<select name="tt"><option value="nao">Não tem carro na troca</option><option value="sim">Tem carro na troca</option></select></label>
+<label class="trc" style="display:none">Modelo do carro para troca<input name="troca" placeholder="Ex.: Gol 2015"></label>
 <label><span class="lblpag">Pagamento</span><select name="pag" id="pag"><option value="avista">À vista</option><option value="financiado">Financiado</option></select></label>
 <label class="fin fent" style="display:none">Entrada<select name="ent"><option value="com">Com entrada</option><option value="zero">100% financiamento</option></select></label>
 <label class="fin2" style="display:none">Valor de entrada (R$)<input name="val" inputmode="decimal" placeholder="Ex.: 15.000"></label>
