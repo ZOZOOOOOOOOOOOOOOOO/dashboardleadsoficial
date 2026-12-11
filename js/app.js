@@ -279,3 +279,13 @@ ge("mph").addEventListener("click",function(){var n=new Date();mpGo(n.getFullYea
 mpk.addEventListener("click",function(e){if(e.target==mpk)mpClose()});
 document.addEventListener("keydown",function(e){if(e.key=="Escape"&&!mpk.hidden){mpClose();e.stopImmediatePropagation()}},true);
 render();
+
+/* Abas recolhíveis: a seta mostra/esconde as outras abas */
+(function(){
+  var box=document.querySelector(".tabs"),bt=document.getElementById("tmais");
+  function abrir(v){box.classList.toggle("aberto",v);bt.setAttribute("aria-expanded",v);bt.setAttribute("aria-label",v?"Esconder outras abas":"Mostrar outras abas")}
+  bt.addEventListener("click",function(){abrir(!box.classList.contains("aberto"))});
+  box.addEventListener("click",function(e){if(e.target.closest(".tb"))abrir(false)});
+  document.addEventListener("click",function(e){if(!box.contains(e.target))abrir(false)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")abrir(false)});
+})();

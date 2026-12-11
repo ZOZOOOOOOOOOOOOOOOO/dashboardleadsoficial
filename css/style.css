@@ -404,3 +404,16 @@ body.lk{overflow:hidden}
 #aqm button,#aqm a[data-a]{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 #aqm button:focus:not(:focus-visible){outline:0}
 #aqm .btn.g:active{background:var(--sel)}
+
+/* ===== Abas recolhíveis ===== */
+.tabs{gap:0;align-items:center}
+.tmais{flex:none;display:grid;place-items:center;width:36px;height:36px;margin-left:6px;padding:0;border:1px solid var(--bd);border-radius:50%;background:var(--card);color:var(--tx);cursor:pointer}
+.tmais svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.tabs.aberto .tmais svg{transform:rotate(180deg)}
+.tmais~.tb{overflow:hidden;max-width:0;margin-left:0;padding-left:0;padding-right:0;border-width:1px 0;opacity:0;visibility:hidden;transform:translateX(-16px);transition:max-width .4s cubic-bezier(.3,.8,.3,1),margin .4s,padding .4s,opacity .25s,transform .4s cubic-bezier(.3,.8,.3,1),visibility .4s}
+.tabs.aberto .tb~.tb,.tmais~.tb.on{max-width:140px;margin-left:6px;padding-left:18px;padding-right:18px;border-width:1px;opacity:1;visibility:visible;transform:none}
+.tabs.aberto .tmais+.tb{transition-delay:0s}
+.tabs.aberto .tmais+.tb+.tb{transition-delay:.06s}
+.tabs.aberto .tmais+.tb+.tb+.tb{transition-delay:.12s}
+@media (max-width:440px){.tabs.aberto .tb~.tb,.tmais~.tb.on{margin-left:4px;padding-left:8px;padding-right:8px}.tmais{width:30px;height:30px;margin-left:4px}.tb{font-size:12.5px}.tabs>.tb:first-child{padding-left:10px;padding-right:10px}}
+@media (prefers-reduced-motion:reduce){.tmais svg,.tmais~.tb{transition:none!important}}
