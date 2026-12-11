@@ -6,7 +6,10 @@ function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&
 var names={todos:"Todos os leads",agendado:"Leads agendados",veio:"Leads que vieram na loja",vendido:"Leads vendidos"};
 var cols={em_contato:"#3b6fe0",consultor:"#8b5cf6",agendado:"#e8a200",veio:"#12a150",nao_veio:"#e5372b",vendido:"#0d9488",perdido:"#8e8e93"};
 var lbl={em_contato:"Em contato",consultor:"Com consultor",agendado:"Agendado",veio:"Veio na loja",nao_veio:"Não veio",vendido:"Vendido",perdido:"Perdido"};
-function pagTxt(l){if(l.pag!="financiado")return l.pag=="avista"?"À vista":"—";var tr=String(l.troca||"").trim(),s="Financiado<br><small style='color:var(--mu)'>"+(tr?"Carro na troca":(l.ent=="zero"?"100% financiamento":"Com entrada"+(l.val?" R$ "+esc(l.val):"")));if(l.parc)s+=" · parcela R$ "+esc(l.parc);return s+"</small>"}
+function pagTxt(l){var tr=String(l.troca||"").trim(),pc=l.parc?" · parcela R$ "+esc(l.parc):"";
+  if(tr){if(l.pag=="financiado")return "Troca + diferença financiada<br><small style='color:var(--mu)'>"+(l.parc?"parcela R$ "+esc(l.parc):"sem parcela informada")+"</small>";return l.pag=="avista"?"Troca + diferença à vista":"—"}
+  if(l.pag!="financiado")return l.pag=="avista"?"À vista":"—";
+  var s="Financiado<br><small style='color:var(--mu)'>"+(l.ent=="zero"?"100% financiamento":"Com entrada"+(l.val?" R$ "+esc(l.val):""));return s+pc+"</small>"}
 function resBtn(l){
   if(l.res=="vendido")return "<button class='pill' data-res='"+l.id+"' style='background:"+cols.vendido+"'>"+ic("check")+" Vendido"+(l.vend?" · "+esc(l.vend):"")+" "+ic("down")+"</button>";
   if(l.res=="perdido")return "<button class='pill' data-res='"+l.id+"' style='background:"+cols.perdido+"'>Perdido "+ic("down")+"</button>";
@@ -67,10 +70,7 @@ pg.addEventListener("scroll",function(){var i=Math.round(pg.scrollLeft/pg.client
 document.getElementById("nm").addEventListener("input",function(e){document.querySelectorAll(".nme").forEach(function(s){s.textContent=e.target.value||"[nome]"})});
 document.querySelectorAll(".cp").forEach(function(b){b.addEventListener("click",function(){var t=b.parentNode.querySelector(".tx").textContent;try{navigator.clipboard.writeText(t)}catch(e){}b.innerHTML="Copiado "+ic("check")+"";setTimeout(function(){b.textContent="Copiar"},1500)})});
 var pag=document.getElementById("pag");
-function tg(){var fm=document.getElementById("f"),f=pag.value=="financiado",t=!!fm.elements.troca.value.trim(),c=f&&!t&&fm.elements.ent.value=="com";
-  document.querySelectorAll(".fin").forEach(function(l){l.style.display=f?"":"none"});
-  fm.querySelectorAll(".fin.fent").forEach(function(l){l.style.display=f&&!t?"":"none"});
-  document.querySelectorAll(".fin2").forEach(function(l){l.style.display=c?"":"none"})}
+function tg(){tgf(document.getElementById("f"))}
 pag.addEventListener("change",tg);
 document.querySelector("[name=ent]").addEventListener("change",tg);
 document.querySelector("#f [name=troca]").addEventListener("input",tg);
@@ -84,7 +84,9 @@ function styleSt(s){
   b.addEventListener("click",function(e){e.stopPropagation();if(!sm.hidden&&smb===b){sm.hidden=true;return}
     openSm(b,s.value,function(v){pickSt(s,v)})});
   colorSt(s)}
-function tgf(fm){var f=fm.elements.pag.value=="financiado",t=!!fm.elements.troca.value.trim(),c=f&&!t&&fm.elements.ent.value=="com";
+function tgf(fm){var e=fm.elements,f=e.pag.value=="financiado",t=!!e.troca.value.trim(),c=f&&!t&&e.ent.value=="com";
+  var lb=fm.querySelector(".lblpag");if(lb)lb.textContent=t?"Diferença":"Pagamento";
+  if(e.pag.options[1])e.pag.options[1].textContent=t?"Financiamento":"Financiado";
   fm.querySelectorAll(".fin").forEach(function(l){l.style.display=f?"":"none"});
   fm.querySelectorAll(".fin.fent").forEach(function(l){l.style.display=f&&!t?"":"none"});
   fm.querySelectorAll(".fin2").forEach(function(l){l.style.display=c?"":"none"})}
